@@ -1,0 +1,362 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+
+  /* Semantic Color Tokens — Tema Merah Hati & Kuning Kulit Telur (Mode Terang) */
+  --background: #fffbf2;
+  --surface: #ffffff;
+  --surface-muted: #f8efd9;
+  --foreground: #2b1216;
+  --muted-foreground: #6a5457;
+  --primary: #8b1a2b;
+  --primary-hover: #6f1423;
+  --primary-foreground: #ffffff;
+  --accent: #fbf0c9;
+  --decorative-mint: #c85a6e;
+  --decorative-gold: #e4b65c;
+  --border: #eadfc8;
+  --focus: #8b1a2b;
+  --error: #b91c1c;
+  --error-surface: #fef2f2;
+  --warning-text: #854d0e;
+  --gold-surface: #fef3cf;
+  --success-text: #166534;
+
+  /* Panel gelap (footer, hero card, pill navigasi) — tetap gelap di kedua mode */
+  --deep: #3a0f17;
+  --panel-from: #8b1a2b;
+  --panel-via: #6f1423;
+  --on-deep: #fbf0c9;
+  --on-deep-muted: #e6d3c3;
+  --on-deep-accent: #f6d77a;
+
+  /* Motion Timing & Easing Tokens — DESIGN_SYSTEM.md Section 7 */
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 350ms;
+  --duration-reveal: 450ms;
+  --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Elevation Tokens */
+  --shadow-soft: 0 8px 28px rgba(58, 15, 23, 0.08);
+  --shadow-hover: 0 14px 34px rgba(58, 15, 23, 0.14);
+
+  /* Warna efek mouse (RGB) — merah hati & kuning telur */
+  --glow-rgb: 139, 26, 43;
+  --spot-core-rgb: 228, 182, 92;
+}
+
+/* Mode Gelap — diaktifkan lewat atribut data-theme="dark" pada <html> */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #160b0e;
+  --surface: #22131a;
+  --surface-muted: #2e1b22;
+  --foreground: #f7ebe4;
+  --muted-foreground: #c9b0ad;
+  --primary: #f09aa9;
+  --primary-hover: #f6b8c2;
+  --primary-foreground: #2b0a10;
+  --accent: #3b2e14;
+  --decorative-mint: #c85a6e;
+  --decorative-gold: #e4b65c;
+  --border: #422831;
+  --focus: #f6b8c2;
+  --error: #fca5a5;
+  --error-surface: #3d1519;
+  --warning-text: #f6d77a;
+  --gold-surface: #3a2c0e;
+  --success-text: #86efac;
+
+  --deep: #0f0608;
+  --panel-from: #7a1626;
+  --panel-via: #5a0f1c;
+  --shadow-soft: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.5);
+  --glow-rgb: 240, 154, 169;
+  --spot-core-rgb: 228, 182, 92;
+}
+
+@theme inline {
+  --color-error-surface: var(--error-surface);
+  --color-gold-surface: var(--gold-surface);
+  --color-deep: var(--deep);
+  --color-panel-from: var(--panel-from);
+  --color-panel-via: var(--panel-via);
+  --color-on-deep: var(--on-deep);
+  --color-on-deep-muted: var(--on-deep-muted);
+  --color-on-deep-accent: var(--on-deep-accent);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-decorative-mint: var(--decorative-mint);
+  --color-decorative-gold: var(--decorative-gold);
+  --color-border: var(--border);
+  --color-focus: var(--focus);
+  --color-error: var(--error);
+  --color-warning-text: var(--warning-text);
+  --color-success-text: var(--success-text);
+
+  --font-heading: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+  scroll-behavior: smooth;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+/* Visible Keyboard Focus — WCAG 2.2 AA (2px solid + 3px offset) */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Input pencarian tanpa garis kotak fokus bawaan: indikator fokus ditampilkan oleh
+   wrapper (focus-within ring) agar tetap aksesibel namun tidak kaku. */
+.input-bare:focus,
+.input-bare:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.input-bare::-webkit-search-cancel-button,
+.input-bare::-webkit-search-decoration {
+  appearance: none;
+  display: none;
+}
+
+/* Scoped Editorial Prose for Sanitized Blogger Content — UI_UX_GUIDELINES.md Section 7 */
+.article-prose {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--foreground);
+  max-width: 70ch;
+  overflow-wrap: break-word;
+}
+
+.article-prose > * + * {
+  margin-top: 1.35em;
+}
+
+.article-prose h2 {
+  margin-top: 2em;
+  font-size: clamp(1.375rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--foreground);
+}
+
+.article-prose h3 {
+  margin-top: 1.6em;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--foreground);
+}
+
+.article-prose p {
+  color: var(--foreground);
+}
+
+.article-prose a {
+  color: var(--primary);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.article-prose a:hover {
+  color: var(--primary-hover);
+}
+
+.article-prose ul,
+.article-prose ol {
+  padding-left: 1.5rem;
+}
+
+.article-prose ul {
+  list-style-type: disc;
+}
+
+.article-prose ol {
+  list-style-type: decimal;
+}
+
+.article-prose li + li {
+  margin-top: 0.45em;
+}
+
+.article-prose blockquote {
+  border-left: 4px solid var(--primary);
+  background-color: var(--surface-muted);
+  padding: 1rem 1.25rem;
+  border-radius: 0 0.75rem 0.75rem 0;
+  font-style: italic;
+  color: var(--foreground);
+}
+
+.article-prose img {
+  border-radius: 1rem;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+}
+
+.article-prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.article-prose th,
+.article-prose td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.article-prose th {
+  background-color: var(--surface-muted);
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+/* Hot News Ticker (marquee) — jeda saat hover/fokus, statis bila reduced motion */
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-viewport {
+  /* Memudar ke kiri (masuk ke bawah tombol) dan ke kanan (muncul dari blur) */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 6rem,
+    #000 calc(100% - 6rem),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 6rem,
+    #000 calc(100% - 6rem),
+    transparent 100%
+  );
+}
+
+/* Lapisan blur bertingkat: semakin ke tepi semakin blur, lalu perlahan jernih */
+.ticker-blur-layer {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--w);
+  -webkit-backdrop-filter: blur(var(--b));
+  backdrop-filter: blur(var(--b));
+}
+
+.ticker-blur-layer[data-side="right"] {
+  right: 0;
+  -webkit-mask-image: linear-gradient(to left, #000, transparent);
+  mask-image: linear-gradient(to left, #000, transparent);
+}
+
+.ticker-blur-layer[data-side="left"] {
+  left: 0;
+  -webkit-mask-image: linear-gradient(to right, #000, transparent);
+  mask-image: linear-gradient(to right, #000, transparent);
+}
+
+.ticker-track {
+  animation: ticker-scroll 60s linear infinite;
+}
+
+.ticker-viewport:hover .ticker-track,
+.ticker-viewport:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes ticker-pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.ticker-pulse {
+  animation: ticker-pulse 1.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .ticker-blur-layer {
+    display: none;
+  }
+
+  .ticker-track,
+  .ticker-pulse {
+    animation: none !important;
+  }
+}
+
+/* Reduced Motion Contract — DESIGN_SYSTEM.md Section 8 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
