@@ -69,6 +69,8 @@ export interface TeacherMember {
   name: string;
   role: string;
   group: "Pimpinan" | "Pendidik" | "Tenaga Kependidikan";
+  nipLabel?: string;
+  photoUrl?: string;
   isMockFixture: boolean;
 }
 

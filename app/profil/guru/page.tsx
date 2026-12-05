@@ -1,5 +1,8 @@
 import { UserCheck } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
+import { InteractiveGlow } from "@/components/motion/interactive-glow.tsx";
+import { Reveal } from "@/components/motion/reveal.tsx";
 import { PageHeader } from "@/components/sections/page-header.tsx";
 import { Badge } from "@/components/ui/badge.tsx";
 import { ButtonLink } from "@/components/ui/button.tsx";
@@ -7,19 +10,20 @@ import { Card } from "@/components/ui/card.tsx";
 import { Container } from "@/components/ui/container.tsx";
 import { EmptyState } from "@/components/ui/feedback-state.tsx";
 import { isStrictProductionRelease, SCHOOL_PROFILE } from "@/data/school.ts";
-import { TEACHERS_DIRECTORY_MOCK } from "@/data/teachers.ts";
+import { TEACHERS_DIRECTORY } from "@/data/teachers.ts";
 
 export const metadata: Metadata = {
   title: "Guru dan Tenaga Kependidikan",
-  description: `Daftar pendidik dan tenaga kependidikan ${SCHOOL_PROFILE.name}.`,
+  description: `Daftar pimpinan, pendidik, dan tenaga kependidikan ${SCHOOL_PROFILE.name}.`,
   alternates: { canonical: "/profil/guru" },
 };
 
 export default function GuruPage() {
   const isStrictProd = isStrictProductionRelease();
   const visibleTeachers = isStrictProd
-    ? TEACHERS_DIRECTORY_MOCK.filter((t) => !t.isMockFixture)
-    : TEACHERS_DIRECTORY_MOCK;
+    ? TEACHERS_DIRECTORY.filter((t) => !t.isMockFixture)
+    : TEACHERS_DIRECTORY;
+  const hasMockFixtures = visibleTeachers.some((t) => t.isMockFixture);
 
   return (
     <div>
@@ -31,8 +35,8 @@ export default function GuruPage() {
         ]}
         badgeLabel="Sumber Daya Manusia"
         title="Guru dan Tenaga Kependidikan"
-        description={`Pendidik dan tenaga administrasi yang mendampingi proses belajar mengajar di ${SCHOOL_PROFILE.name}.`}
-        isMockFixture={!isStrictProd}
+        description={`Pimpinan, pendidik, dan tenaga administrasi yang mendampingi proses belajar mengajar di ${SCHOOL_PROFILE.name}.`}
+        isMockFixture={!isStrictProd && hasMockFixtures}
       />
 
       <Container className="py-10 sm:py-14">
@@ -45,40 +49,64 @@ export default function GuruPage() {
           />
         ) : (
           <>
-            <Card className="mb-8 border-decorative-gold/50 bg-gold-surface p-5 text-sm text-warning-text">
-              <strong>Perlindungan Privasi &amp; Keakuratan Data:</strong> Nama
-              lengkap dan foto potret pendidik akan ditampilkan setelah daftar
-              resmi berizin diterima dari sekolah. Data sensitif seperti NIK,
-              alamat pribadi, atau nomor telepon pribadi tidak dipublikasikan.
-            </Card>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {visibleTeachers.map((member, idx) => (
+                <Reveal key={member.id} staggerIndex={idx % 4} className="h-full">
+                  <InteractiveGlow className="h-full">
+                    <Card
+                      interactive
+                      className="group flex h-full flex-col overflow-hidden"
+                    >
+                      <div className="relative aspect-[3/4] w-full overflow-hidden border-b border-border bg-gradient-to-b from-accent/65 via-surface-muted to-surface">
+                        {member.photoUrl ? (
+                          <Image
+                            src={member.photoUrl}
+                            alt={`Potret resmi ${member.name}, ${member.role} ${SCHOOL_PROFILE.name}`}
+                            fill
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                            className="object-cover object-top transition-transform duration-300 ease-[var(--ease-out-smooth)] group-hover:scale-[1.03]"
+                          />
+                        ) : (
+                          <div className="flex h-full flex-col items-center justify-center p-6 text-center">
+                            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-surface text-primary shadow-xs">
+                              <UserCheck className="h-8 w-8" aria-hidden="true" />
+                            </div>
+                            <span className="mt-3 text-xs text-muted-foreground">
+                              Potret Resmi
+                            </span>
+                          </div>
+                        )}
+                      </div>
 
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {visibleTeachers.map((member) => (
-                <Card key={member.id} className="flex flex-col overflow-hidden">
-                  <div className="flex aspect-[4/4] flex-col items-center justify-center border-b border-border bg-gradient-to-b from-surface-muted to-accent/40 p-6 text-center">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-surface text-primary shadow-xs">
-                      <UserCheck className="h-8 w-8" aria-hidden="true" />
-                    </div>
-                    <span className="mt-3 text-xs text-muted-foreground">
-                      Bingkai Potret Berizin
-                    </span>
-                  </div>
-
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="flex flex-wrap gap-1.5">
-                      <Badge variant="mint">{member.group}</Badge>
-                      {member.isMockFixture && (
-                        <Badge variant="prototype">Fixture</Badge>
-                      )}
-                    </div>
-                    <h2 className="mt-3 text-base font-bold text-foreground">
-                      {member.role}
-                    </h2>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {member.name}
-                    </p>
-                  </div>
-                </Card>
+                      <div className="flex flex-1 flex-col p-5">
+                        <div className="flex flex-wrap gap-1.5">
+                          <Badge
+                            variant={
+                              member.group === "Pimpinan"
+                                ? "emerald"
+                                : member.group === "Tenaga Kependidikan"
+                                  ? "gold"
+                                  : "mint"
+                            }
+                          >
+                            {member.group}
+                          </Badge>
+                        </div>
+                        <h2 className="mt-3 font-heading text-base leading-snug font-extrabold text-foreground transition-colors group-hover:text-primary">
+                          {member.name}
+                        </h2>
+                        <p className="mt-1 text-sm font-semibold text-primary">
+                          {member.role}
+                        </p>
+                        {member.nipLabel && (
+                          <p className="mt-2 border-t border-border/70 pt-2 text-xs font-medium text-muted-foreground">
+                            {member.nipLabel}
+                          </p>
+                        )}
+                      </div>
+                    </Card>
+                  </InteractiveGlow>
+                </Reveal>
               ))}
             </div>
 

@@ -14,9 +14,9 @@ Terakhir diperbarui: 2026-12-03 (Asia/Makassar)
 | M5 | Blogger CMS Integration | APPROVED (Live Verified) | Live Blogger API v3 terverifikasi pada Blog ID `2458151230908710000`. |
 | M6 | Security, Privacy & SEO | APPROVED | `ContentProtection.tsx`, CSP, HSTS, JSON-LD, redirect URL lama, & bundel aman disetujui pemilik. |
 | M7 | Testing & Quality Assurance | READY FOR REVIEW | `lint`, `typecheck`, 37/37 unit+integration tests, `next build`, 5/5 suite E2E server produksi (`npm run test:e2e`), audit keamanan bundel, serta **Landing Page UI/UX Enhancement** (Floating Nav, Hero Search, Editorial Grid, Trending `01–06`) lulus penuh. |
-| M8 | GitHub & Vercel Preview | IN PROGRESS (persiapan lokal selesai) | Secret scan lulus, CI workflow siap, panduan di `docs/DEPLOYMENT_M8.md`. Menunggu: URL repo GitHub private, persetujuan push, akun Vercel & Upstash. |
-| M9 | Domain Migration & Launch | NOT STARTED | Menunggu M8, backup penuh, & persetujuan eksplisit cutover. |
-| M10 | Maintenance & Handover | NOT STARTED | Menunggu M9. |
+| M8 | GitHub & Vercel Preview | APPROVED | Push ke `sdn2palapi/sdn2palapi` (`3611abb`) & deploy live di `https://sdn2palapi.vercel.app/` disetujui pemilik setelah seluruh verifikasi live lulus. |
+| M9 | Domain Migration & Launch | APPROVED (Live Verified) | Domain resmi `https://www.sdn2palapi.sch.id/` live: apex `301` → `www`, 22/22 rute HTTP 200 (1 `<h1>`), Blogger live & Upstash Redis aktif, redirect 308 URL lama & 404 murni, CSP/HSTS produksi aktif, `sitemap.xml` & `robots.txt` menggunakan canonical `www`. |
+| M10 | Maintenance & Handover | IN PROGRESS | Website resmi aktif; pembaruan berkala konten non-artikel (`data/teachers.ts`, `data/school.ts`, `data/services.ts`, galeri) dan pemantauan Search Console. |
 
 ## Bukti Verifikasi Terakhir (M7 + Landing Page UI/UX Enhancement — 2026-12-03)
 - `npm run lint`: PASS (0 errors, 0 warnings)
