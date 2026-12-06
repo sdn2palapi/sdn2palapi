@@ -52,7 +52,7 @@ export function TrendingArticles({ posts, viewCounts }: TrendingArticlesProps) {
       <ol className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {topSix.map((post, idx) => {
           const rankNumber = String(idx + 1).padStart(2, "0");
-          const href = `/post/${post.id}/${post.slug}`;
+          const href = `/${post.slug}`;
 
           return (
             <li key={post.id} className="h-full">

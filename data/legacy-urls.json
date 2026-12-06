@@ -1,23 +1,28 @@
 {
-  "_comment": "Inventaris awal 12 URL post lama dan halaman statis utama hasil audit publik M0 pada Blog ID 2458151230908710000. Digunakan untuk aturan redirect 301 pada M6.",
+  "note": "Peta redirect permanen 301/308 dari URL Blogger lama ke struktur portal baru (SITEMAP.md Section 8 & Opsi A canonical /[slug]).",
   "posts": {
-    "/2026/09/panduan-ptm-terbatas-di-tabalong.html": "/post/2272529838626729369/panduan-ptm-terbatas-di-tabalong",
-    "/2026/01/kegiatan-peringatan-isra-mikraj-1447-h.html": "/post/5240950779793635680/kegiatan-peringatan-isra-mikraj-1447-h",
-    "/2026/01/kegiatan-pagi-ceria-dan-upacara-bendera.html": "/post/3937205824892279683/kegiatan-pagi-ceria-dan-upacara-bendera",
-    "/2025/05/pentingnya-partisipasi-semesta-dalam.html": "/post/5144378021158515485/pentingnya-partisipasi-semesta-dalam",
-    "/2025/03/ramadan-ajak-anak-tumbuhkan-semangat.html": "/post/3741929773789277304/ramadan-ajak-anak-tumbuhkan-semangat",
-    "/2025/03/anak-sholeh-investasi-akhirat-yang-tak.html": "/post/2506421608180588497/anak-sholeh-investasi-akhirat-yang-tak",
-    "/2024/12/menjadi-guru-penggerak-langkah-awal.html": "/post/4218635625932548343/menjadi-guru-penggerak-langkah-awal",
-    "/2023/05/mari-bersama-bergerak-meningkatkan.html": "/post/6555961467834225373/mari-bersama-bergerak-meningkatkan",
-    "/2023/04/selamat-idulfitri-1444-hijriyah.html": "/post/5163282910935524499/selamat-idulfitri-1444-hijriyah",
-    "/2023/04/inspirasi-dari-raden-ajeng-kartini.html": "/post/8557722741836294184/inspirasi-dari-raden-ajeng-kartini",
-    "/2021/02/mendampingi-anak-bermain-bermakna.html": "/post/7997256564715826025/mendampingi-anak-bermain-bermakna",
-    "/2021/02/mengenal-lebih-dalam-assesmen-nasional.html": "/post/2554728840802659398/mengenal-lebih-dalam-assesmen-nasional"
+    "/2026/09/panduan-ptm-terbatas-di-tabalong.html": "/panduan-ptm-terbatas-di-tabalong",
+    "/2026/01/kegiatan-peringatan-isra-mikraj-1447-h.html": "/kegiatan-peringatan-isra-mikraj-1447-h",
+    "/2026/01/kegiatan-pagi-ceria-dan-upacara-bendera.html": "/kegiatan-pagi-ceria-dan-upacara-bendera",
+    "/2025/05/pentingnya-partisipasi-semesta-dalam.html": "/pentingnya-partisipasi-semesta-dalam",
+    "/2025/03/ramadan-ajak-anak-tumbuhkan-semangat.html": "/ramadan-ajak-anak-tumbuhkan-semangat",
+    "/2025/03/anak-sholeh-investasi-akhirat-yang-tak.html": "/anak-sholeh-investasi-akhirat-yang-tak",
+    "/2024/12/menjadi-guru-penggerak-langkah-awal.html": "/menjadi-guru-penggerak-langkah-awal",
+    "/2023/05/mari-bersama-bergerak-meningkatkan.html": "/mari-bersama-bergerak-meningkatkan",
+    "/2023/04/selamat-idulfitri-1444-hijriyah.html": "/selamat-idulfitri-1444-hijriyah",
+    "/2023/04/inspirasi-dari-raden-ajeng-kartini.html": "/inspirasi-dari-raden-ajeng-kartini",
+    "/2021/02/mendampingi-anak-bermain-bermakna.html": "/mendampingi-anak-bermain-bermakna",
+    "/2021/02/mengenal-lebih-dalam-assesmen-nasional.html": "/mengenal-lebih-dalam-assesmen-nasional"
   },
   "pages": {
-    "/p/about.html": "/profil",
     "/p/kontak.html": "/kontak",
+    "/p/contact.html": "/kontak",
+    "/p/profil.html": "/profil",
+    "/p/about.html": "/profil",
+    "/p/tentang.html": "/profil",
+    "/p/visi-misi.html": "/profil/visi-misi",
+    "/p/guru.html": "/profil/guru",
     "/p/privacy-policy.html": "/kebijakan-privasi",
-    "/p/sitemap.html": "/sitemap"
+    "/p/kebijakan-privasi.html": "/kebijakan-privasi"
   }
 }

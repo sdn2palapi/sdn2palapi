@@ -1,8 +1,9 @@
-import { UserCheck } from "lucide-react";
+import { UserCheck, Users } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { InteractiveGlow } from "@/components/motion/interactive-glow.tsx";
 import { Reveal } from "@/components/motion/reveal.tsx";
+import { EditorialBanner } from "@/components/sections/editorial-banner.tsx";
 import { PageHeader } from "@/components/sections/page-header.tsx";
 import { Badge } from "@/components/ui/badge.tsx";
 import { ButtonLink } from "@/components/ui/button.tsx";
@@ -40,6 +41,22 @@ export default function GuruPage() {
       />
 
       <Container className="py-10 sm:py-14">
+        <div className="mb-10">
+          <EditorialBanner
+            eyebrow="MEET OUR TEAM"
+            title="Pendidik & Tenaga Kependidikan"
+            tagline="Satu Visi, Satu Dedikasi, Untuk Generasi Masa Depan."
+            description="Mengenal lebih dekat para pendidik dan tenaga kependidikan SD Negeri 2 Palapi yang membimbing, menginspirasi, dan melayani peserta didik setiap hari."
+            icon={<Users className="h-4 w-4" aria-hidden="true" />}
+            highlights={[
+              { label: "Total GTK", value: `${visibleTeachers.length} Personel` },
+              { label: "Pimpinan", value: "1 Kepala Sekolah" },
+              { label: "Pendidik", value: "8 Guru" },
+              { label: "Tendik", value: "1 Operator" },
+            ]}
+          />
+        </div>
+
         {visibleTeachers.length === 0 ? (
           <EmptyState
             title="Direktori pendidik sedang dalam proses pembaruan resmi."

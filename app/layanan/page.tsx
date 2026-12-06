@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  ArrowUpRight,
   BookOpen,
   BookUser,
   CheckCircle2,
@@ -15,6 +16,7 @@ import Image from "next/image";
 import type { ComponentType } from "react";
 import { InteractiveGlow } from "@/components/motion/interactive-glow.tsx";
 import { MotionSpotlight } from "@/components/motion/motion-spotlight.tsx";
+import { ParallaxDecor } from "@/components/motion/parallax-decor.tsx";
 import { Reveal } from "@/components/motion/reveal.tsx";
 import { TiltCardDecor } from "@/components/motion/tilt-card-decor.tsx";
 import { PageHeader } from "@/components/sections/page-header.tsx";
@@ -91,15 +93,23 @@ function ServiceCard({
         <InteractiveGlow className="h-full">
           <Card
             interactive
-            className={`group flex h-full flex-col justify-between p-6 sm:p-7 ${
-              featured ? "border-primary/25 bg-gradient-to-br from-surface via-surface to-accent/35" : ""
+            className={`group relative flex h-full flex-col justify-between overflow-hidden p-6 sm:p-7 ${
+              featured
+                ? "border-primary/25 bg-gradient-to-br from-surface via-surface to-accent/35"
+                : ""
             }`}
           >
+            {/* Garis aksen atas yang memanjang halus saat hover */}
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1 origin-left scale-x-30 bg-gradient-to-r from-primary via-decorative-gold to-primary transition-transform duration-500 ease-[var(--ease-out-smooth)] group-hover:scale-x-100 motion-reduce:transition-none"
+            />
+
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
                   {service.logoUrl ? (
-                    <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border bg-white p-1.5 shadow-xs transition-transform duration-300 ease-[var(--ease-out-smooth)] group-hover:scale-105">
+                    <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border bg-white p-1.5 shadow-xs transition-transform duration-300 ease-[var(--ease-out-smooth)] group-hover:-rotate-3 group-hover:scale-110 motion-reduce:transition-none">
                       <Image
                         src={service.logoUrl}
                         alt={`Logo ${service.code} — ${service.title}`}
@@ -109,7 +119,7 @@ function ServiceCard({
                       />
                     </div>
                   ) : (
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-xs transition-transform duration-300 ease-[var(--ease-out-smooth)] group-hover:scale-105">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-xs transition-transform duration-300 ease-[var(--ease-out-smooth)] group-hover:-rotate-3 group-hover:scale-110 motion-reduce:transition-none">
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </div>
                   )}
@@ -120,7 +130,7 @@ function ServiceCard({
                 <Badge variant="mint">{service.category}</Badge>
               </div>
 
-              <h3 className="mt-5 font-heading text-xl font-extrabold text-foreground transition-colors group-hover:text-primary">
+              <h3 className="mt-5 font-heading text-xl font-extrabold text-foreground transition-colors duration-200 group-hover:text-primary">
                 {service.title}
               </h3>
 
@@ -133,7 +143,7 @@ function ServiceCard({
                 <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-muted px-2.5 py-1 font-semibold text-foreground">
                   {service.availability}
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full border border-primary/20 bg-accent px-2.5 py-1 font-semibold text-primary">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-accent px-2.5 py-1 font-semibold text-primary">
                   <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                   {service.operationalStatus}
                 </span>
@@ -145,14 +155,21 @@ function ServiceCard({
                 href={service.href}
                 variant={featured ? "primary" : "secondary"}
                 external={service.external}
+                className="group/btn"
               >
                 <span>
                   {service.external ? `Buka ${service.code}` : "Akses Layanan"}
                 </span>
                 {service.external ? (
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  <ExternalLink
+                    className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
                 ) : (
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 )}
               </ButtonLink>
             </div>
@@ -178,23 +195,39 @@ export default function LayananDigitalPage() {
 
       <Container className="py-10 sm:py-14">
         <div className="space-y-12">
-          {/* Editorial Hero Card */}
-          <Reveal>
-            <MotionSpotlight className="rounded-[24px]">
-              <div className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-panel-from via-panel-via to-deep p-7 text-white shadow-[var(--shadow-soft)] sm:p-10">
-                <span
+          {/* Editorial Hero Card 12-Kolom dengan Ekosistem Aplikasi Interaktif di Sisi Kanan */}
+          <MotionSpotlight className="rounded-[28px]">
+            <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-panel-from via-panel-via to-deep p-6 text-white shadow-[var(--shadow-soft)] sm:p-9 lg:p-11">
+              <ParallaxDecor
+                factor={-0.7}
+                className="pointer-events-none absolute -top-20 -right-16 h-64 w-64"
+              >
+                <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-12 -bottom-12 h-48 w-48 rounded-full bg-on-deep-accent/15 blur-2xl"
+                  className="h-full w-full rounded-full bg-on-deep-accent/20 blur-3xl"
                 />
-                <div className="relative max-w-3xl">
+              </ParallaxDecor>
+              <ParallaxDecor
+                factor={0.5}
+                className="pointer-events-none absolute -bottom-24 left-1/4 h-56 w-56"
+              >
+                <div
+                  aria-hidden="true"
+                  className="h-full w-full rounded-full bg-white/10 blur-3xl"
+                />
+              </ParallaxDecor>
+
+              <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+                {/* Kolom Kiri: Narasi Transformasi Digital */}
+                <div className="lg:col-span-7">
                   <div className="inline-flex items-center gap-2 text-xs font-bold tracking-wider text-on-deep-accent uppercase">
                     <Laptop className="h-4 w-4" aria-hidden="true" />
                     <span>{SCHOOL_PROFILE.name}</span>
                   </div>
-                  <h2 className="mt-3 font-heading text-2xl leading-snug font-extrabold text-white sm:text-3xl">
+                  <h2 className="mt-3 font-heading text-2xl leading-snug font-extrabold text-white sm:text-3xl lg:text-[2rem]">
                     {data.hero.title}
                   </h2>
-                  <p className="mt-1 text-sm font-medium text-on-deep-accent italic">
+                  <p className="mt-1.5 text-sm font-medium text-on-deep-accent italic">
                     {data.hero.tagline}
                   </p>
                   <div className="mt-5 space-y-3 text-sm leading-relaxed text-on-deep sm:text-base">
@@ -202,16 +235,81 @@ export default function LayananDigitalPage() {
                       <p key={p}>{p}</p>
                     ))}
                   </div>
-                  <p className="mt-5 inline-flex rounded-full bg-on-deep-accent px-4 py-1.5 text-xs font-extrabold tracking-wide text-deep">
+                  <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-on-deep-accent px-4 py-1.5 text-xs font-extrabold tracking-wide text-deep shadow-sm">
+                    <span className="h-2 w-2 rounded-full bg-deep" />
                     {data.hero.motto}
                   </p>
                 </div>
+
+                {/* Kolom Kanan: Pintasan Visual Aplikasi Sekolah (Mengisi Penuh Ruang Kanan) */}
+                <div className="lg:col-span-5">
+                  <ParallaxDecor factor={0.85}>
+                    <div className="rounded-3xl border border-white/15 bg-white/8 p-4 backdrop-blur-md sm:p-5">
+                      <div className="mb-3.5 flex items-center justify-between text-xs">
+                        <span className="font-heading font-bold tracking-wider text-on-deep-accent uppercase">
+                          Ekosistem Terhubung
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                          <span className="relative flex h-2 w-2">
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-on-deep-accent opacity-75 motion-reduce:hidden" />
+                            <span className="relative inline-flex h-2 w-2 rounded-full bg-on-deep-accent" />
+                          </span>
+                          3 Layanan Aktif
+                        </span>
+                      </div>
+
+                      <div className="space-y-2.5">
+                        {data.schoolServices.map((srv) => (
+                          <a
+                            key={srv.id}
+                            href={srv.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group/item flex items-center justify-between gap-3.5 rounded-2xl border border-white/12 bg-white/10 p-3.5 transition-all duration-300 ease-[var(--ease-out-smooth)] hover:-translate-y-0.5 hover:border-on-deep-accent/60 hover:bg-white/18 hover:shadow-lg motion-reduce:transition-none"
+                          >
+                            <div className="flex min-w-0 items-center gap-3.5">
+                              {srv.logoUrl && (
+                                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-xs transition-transform duration-300 group-hover/item:-rotate-3 group-hover/item:scale-105 motion-reduce:transition-none">
+                                  <Image
+                                    src={srv.logoUrl}
+                                    alt=""
+                                    width={40}
+                                    height={40}
+                                    className="h-full w-full object-contain"
+                                  />
+                                </div>
+                              )}
+                              <div className="min-w-0">
+                                <p className="font-heading text-sm font-extrabold text-white">
+                                  {srv.code}
+                                </p>
+                                <p className="truncate text-xs text-on-deep-muted">
+                                  {srv.title}
+                                </p>
+                              </div>
+                            </div>
+
+                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/12 text-on-deep-accent transition-all duration-200 group-hover/item:bg-on-deep-accent group-hover/item:text-deep">
+                              <ArrowUpRight
+                                className="h-4 w-4 transition-transform duration-200 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5"
+                                aria-hidden="true"
+                              />
+                            </span>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  </ParallaxDecor>
+                </div>
               </div>
-            </MotionSpotlight>
-          </Reveal>
+            </div>
+          </MotionSpotlight>
 
           {/* Layanan Digital Internal Sekolah: BATAMU, PID, SIBUJUR */}
-          <section aria-labelledby="school-services-heading" className="space-y-5">
+          <section
+            aria-labelledby="school-services-heading"
+            className="space-y-5"
+          >
             <Reveal>
               <div>
                 <Badge variant="gold">Aplikasi Resmi Sekolah</Badge>
@@ -237,7 +335,10 @@ export default function LayananDigitalPage() {
           </section>
 
           {/* Portal Nasional & Kanal Layanan Sekolah */}
-          <section aria-labelledby="partner-services-heading" className="space-y-5">
+          <section
+            aria-labelledby="partner-services-heading"
+            className="space-y-5"
+          >
             <Reveal>
               <div>
                 <Badge variant="mint">Akses Pendidikan &amp; Informasi</Badge>

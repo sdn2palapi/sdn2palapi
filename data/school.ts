@@ -61,7 +61,7 @@ export const VERIFIED_SCHOOL_FACTS: VerifiedSchoolFact[] = [
  */
 export const SCHOOL_LEADERSHIP_STATS = {
   principal: {
-    name: "Hidayah Emilda, S.Pd.SD., MA",
+    name: "Hidayah Emilda, S.Pd.SD, MA.",
     position: "Kepala Sekolah",
   },
   students: {

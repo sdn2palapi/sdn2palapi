@@ -1,7 +1,8 @@
-import { Clock, ExternalLink, Mail, MapPin } from "lucide-react";
+import { Clock, ExternalLink, Mail, MapPin, MessageSquare } from "lucide-react";
 import type { Metadata } from "next";
 import { InteractiveGlow } from "@/components/motion/interactive-glow.tsx";
 import { Reveal } from "@/components/motion/reveal.tsx";
+import { EditorialBanner } from "@/components/sections/editorial-banner.tsx";
 import { PageHeader } from "@/components/sections/page-header.tsx";
 import { ButtonLink } from "@/components/ui/button.tsx";
 import { Card } from "@/components/ui/card.tsx";
@@ -31,6 +32,16 @@ export default function KontakPage() {
       />
 
       <Container className="py-10 sm:py-14">
+        <div className="mb-8">
+          <EditorialBanner
+            eyebrow="CONNECT WITH US"
+            title="Terhubung Lebih Dekat dengan Sekolah"
+            tagline="Open Communication, Stronger Partnership."
+            description="Kami terbuka untuk informasi pendaftaran murid, layanan administrasi orang tua, serta kolaborasi bersama masyarakat Desa Palapi."
+            icon={<MessageSquare className="h-4 w-4" aria-hidden="true" />}
+          />
+        </div>
+
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Reveal className="h-full">

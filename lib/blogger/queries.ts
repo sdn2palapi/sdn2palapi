@@ -374,6 +374,91 @@ export async function queryPostDetailById(
   }
 }
 
+export async function queryPostDetailBySlug(
+  rawSlug: string,
+  runtime: QueryRuntimeOptions = {},
+): Promise<PostDetailOutcome> {
+  const cleanSlug = rawSlug.trim().toLowerCase();
+  if (!cleanSlug || cleanSlug.length > 200 || !/^[a-z0-9-]+$/.test(cleanSlug)) {
+    return { status: "not_found" };
+  }
+
+  const source = resolveBloggerDataSource(runtime);
+
+  if (source.mode === "missing-production-config") {
+    return {
+      status: "error",
+      errorKind: "config_missing",
+      message:
+        "Artikel belum dapat dimuat karena konfigurasi server belum aktif.",
+    };
+  }
+
+  if (source.mode === "development-fixture") {
+    const found = MOCK_POSTS.find((p) => p.slug.toLowerCase() === cleanSlug);
+    if (!found) return { status: "not_found" };
+    return {
+      status: "ok",
+      dataSource: "development-fixture",
+      post: found,
+    };
+  }
+
+  try {
+    let pageToken: string | undefined;
+    const seenTokens = new Set<string>();
+    let matchedId: string | null = null;
+
+    for (let pageIdx = 0; pageIdx < 5; pageIdx++) {
+      const res = await fetchPostList(
+        {
+          pageToken,
+          maxResults: 50,
+          fetchBodies: false,
+        },
+        source.config,
+      );
+
+      for (const rawItem of res.items ?? []) {
+        const normalized = normalizeBloggerPost(rawItem, {
+          includeSanitizedBody: false,
+        });
+        if (normalized.slug.toLowerCase() === cleanSlug) {
+          matchedId = normalized.id;
+          break;
+        }
+      }
+
+      if (matchedId || !res.nextPageToken || seenTokens.has(res.nextPageToken)) {
+        break;
+      }
+      seenTokens.add(res.nextPageToken);
+      pageToken = res.nextPageToken;
+    }
+
+    if (!matchedId) {
+      return { status: "not_found" };
+    }
+
+    return await queryPostDetailById(matchedId, runtime);
+  } catch (error) {
+    if (error instanceof BloggerUpstreamError) {
+      return {
+        status: "error",
+        errorKind: error.kind,
+        message: error.message,
+      };
+    }
+
+    return {
+      status: "error",
+      errorKind: "transient_upstream",
+      message:
+        "Artikel belum dapat dimuat saat ini karena kendala jaringan sementara.",
+    };
+  }
+}
+
 export async function querySearchPosts(
   rawQuery: string | undefined,
   runtime: QueryRuntimeOptions = {},
@@ -499,7 +584,7 @@ export async function resolveCanonicalFromLegacyPath(
     const normalized = normalizeBloggerPost(rawPost, {
       includeSanitizedBody: false,
     });
-    return `/post/${normalized.id}/${normalized.slug}`;
+    return `/${normalized.slug}`;
   } catch {
     return null;
   }

@@ -66,7 +66,7 @@ export default async function PengumumanPage({
           <>
             <div className="space-y-4">
               {outcome.page.items.map((post, index) => {
-                const canonicalHref = `/post/${post.id}/${post.slug}`;
+                const canonicalHref = `/${post.slug}`;
                 return (
                   <Card
                     key={post.id}

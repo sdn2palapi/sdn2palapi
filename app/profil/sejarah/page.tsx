@@ -1,24 +1,51 @@
+import { History } from "lucide-react";
 import type { Metadata } from "next";
+import { InteractiveGlow } from "@/components/motion/interactive-glow.tsx";
+import { Reveal } from "@/components/motion/reveal.tsx";
+import { EditorialBanner } from "@/components/sections/editorial-banner.tsx";
+import {
+  type LeadershipHistoryData,
+  LeadershipTimeline,
+} from "@/components/sections/leadership-timeline.tsx";
 import { PageHeader } from "@/components/sections/page-header.tsx";
 import { Badge } from "@/components/ui/badge.tsx";
 import { ButtonLink } from "@/components/ui/button.tsx";
 import { Card } from "@/components/ui/card.tsx";
 import { Container } from "@/components/ui/container.tsx";
-import { EmptyState } from "@/components/ui/feedback-state.tsx";
-import {
-  isStrictProductionRelease,
-  SCHOOL_HISTORY_MOCK,
-  SCHOOL_PROFILE,
-} from "@/data/school.ts";
+import leadershipHistoryJson from "@/data/leadership-history.json" with { type: "json" };
+import { SCHOOL_PROFILE } from "@/data/school.ts";
+import schoolHistoryJson from "@/data/school-history.json" with { type: "json" };
+
+interface HistoryChapter {
+  period: string;
+  title: string;
+  paragraphs: string[];
+}
+
+interface SchoolHistorySchema {
+  hero: {
+    eyebrow: string;
+    badge: string;
+    title: string;
+    headline: string;
+    taglineEn: string;
+    taglineId: string;
+    summary: string;
+  };
+  chapters: HistoryChapter[];
+}
+
+const historyData = schoolHistoryJson as SchoolHistorySchema;
+const leadershipData = leadershipHistoryJson as LeadershipHistoryData;
 
 export const metadata: Metadata = {
-  title: "Sejarah Sekolah",
-  description: `Sejarah dan perkembangan ${SCHOOL_PROFILE.name} di Desa Palapi, Kecamatan Muara Uya.`,
+  title: "Sejarah & Riwayat Kepemimpinan",
+  description: `Sejarah perjalanan sejak 1984 dan riwayat ${leadershipData.leaders.length} kepala sekolah ${SCHOOL_PROFILE.name}.`,
   alternates: { canonical: "/profil/sejarah" },
 };
 
 export default function SejarahPage() {
-  const isStrictProd = isStrictProductionRelease();
+  const totalLeaders = leadershipData.leaders.length;
 
   return (
     <div>
@@ -28,56 +55,67 @@ export default function SejarahPage() {
           { label: "Profil", href: "/profil" },
           { label: "Sejarah Sekolah" },
         ]}
-        badgeLabel="Sejarah Institusi"
-        title={`Sejarah ${SCHOOL_PROFILE.name}`}
-        description={SCHOOL_HISTORY_MOCK.summary}
-        isMockFixture={!isStrictProd && SCHOOL_HISTORY_MOCK.isMockFixture}
+        badgeLabel={historyData.hero.badge}
+        title={historyData.hero.title}
+        description={historyData.hero.summary}
       />
 
       <Container className="py-10 sm:py-14">
-        {isStrictProd && SCHOOL_HISTORY_MOCK.isMockFixture ? (
-          <EmptyState
-            title="Arsip sejarah lengkap sedang disiapkan."
-            description={`Dokumen narasi sejarah resmi ${SCHOOL_PROFILE.name} sedang dalam tahap verifikasi akhir oleh pihak sekolah.`}
-            actionLabel="Kembali ke Profil Sekolah"
-            actionHref="/profil"
+        <div className="mx-auto max-w-5xl space-y-12">
+          <EditorialBanner
+            eyebrow={historyData.hero.eyebrow}
+            title={historyData.hero.headline}
+            tagline={`${historyData.hero.taglineEn} — ${historyData.hero.taglineId}`}
+            description="Menelusuri jejak pengabdian pendidikan dasar SD Negeri 2 Palapi sejak 1984 hingga langkah transformasi digital masa kini."
+            icon={<History className="h-4 w-4" aria-hidden="true" />}
+            highlights={[
+              { label: "Tahun Pendirian", value: "1984" },
+              { label: "Kepala Sekolah", value: `${totalLeaders} Pemimpin` },
+              { label: "Akreditasi", value: "Peringkat B" },
+            ]}
           />
-        ) : (
-        <div className="mx-auto max-w-3xl space-y-6">
-          <Card className="border-decorative-gold/50 bg-gold-surface p-5 text-sm text-warning-text">
-            <strong>Catatan Integritas Data:</strong> Tanggal pendirian dan
-            kronologi historis rinci tidak dikarang tanpa dokumen arsip resmi.
-            Kerangka narasi di bawah ini siap diisi dengan naskah sejarah resmi
-            dari pihak {SCHOOL_PROFILE.name}.
-          </Card>
 
-          <ol className="relative space-y-6 border-l-2 border-primary/25 pl-6">
-            {SCHOOL_HISTORY_MOCK.milestones.map((item) => (
-              <li key={item.title} className="relative">
-                <span
-                  aria-hidden="true"
-                  className="absolute top-1.5 -left-[31px] h-3.5 w-3.5 rounded-full border-2 border-surface bg-primary"
-                />
-                <Card className="p-6">
-                  <Badge variant="mint">{item.period}</Badge>
-                  <h2 className="mt-3 text-xl font-bold text-foreground">
-                    {item.title}
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                    {item.description}
-                  </p>
-                </Card>
-              </li>
-            ))}
-          </ol>
+          {/* Kronologi Sejarah Sekolah */}
+          <section aria-labelledby="history-chapters-heading" className="space-y-5">
+            <h2 id="history-chapters-heading" className="sr-only">
+              Kronologi Perjalanan Sekolah
+            </h2>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              {historyData.chapters.map((chapter, idx) => (
+                <Reveal
+                  key={chapter.period}
+                  staggerIndex={idx % 2}
+                  className="h-full"
+                >
+                  <InteractiveGlow className="h-full">
+                    <Card interactive className="flex h-full flex-col p-6 sm:p-7">
+                      <div>
+                        <Badge variant="mint">{chapter.period}</Badge>
+                        <h3 className="mt-3 font-heading text-xl font-extrabold text-foreground">
+                          {chapter.title}
+                        </h3>
+                      </div>
+                      <div className="mt-3 space-y-2.5 text-sm leading-relaxed text-muted-foreground">
+                        {chapter.paragraphs.map((p) => (
+                          <p key={p}>{p}</p>
+                        ))}
+                      </div>
+                    </Card>
+                  </InteractiveGlow>
+                </Reveal>
+              ))}
+            </div>
+          </section>
 
-          <div className="pt-4">
+          {/* Riwayat 7 Kepala Sekolah */}
+          <LeadershipTimeline data={leadershipData} />
+
+          <div>
             <ButtonLink href="/profil" variant="secondary">
               ← Kembali ke Ringkasan Profil
             </ButtonLink>
           </div>
         </div>
-        )}
       </Container>
     </div>
   );

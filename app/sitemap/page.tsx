@@ -106,7 +106,7 @@ export default async function HumanSitemapPage() {
                   className="flex flex-col justify-between gap-1 py-3 sm:flex-row sm:items-center"
                 >
                   <Link
-                    href={`/post/${post.id}/${post.slug}`}
+                    href={`/${post.slug}`}
                     className="text-sm font-semibold text-foreground hover:text-primary hover:underline"
                   >
                     {post.title}

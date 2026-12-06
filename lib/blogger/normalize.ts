@@ -147,7 +147,7 @@ export function normalizeBloggerPost(
     `Publikasi resmi ${title} dari SD Negeri 2 Palapi.`;
   const safeLegacyUrl =
     sanitizeUrl(item.url, { allowRelative: false }) ??
-    `https://www.sdn2palapi.sch.id/post/${item.id}/${slug}`;
+    `https://www.sdn2palapi.sch.id/${slug}`;
 
   const dto: PublicPost = {
     id: String(item.id),

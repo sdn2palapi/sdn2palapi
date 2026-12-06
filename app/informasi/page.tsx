@@ -1,8 +1,9 @@
-import { Search } from "lucide-react";
+import { Newspaper, Search } from "lucide-react";
 import type { Metadata } from "next";
 import { ArticleCard } from "@/components/blog/article-card.tsx";
 import { CategoryPills } from "@/components/blog/category-pills.tsx";
 import { PaginationControls } from "@/components/blog/pagination-controls.tsx";
+import { EditorialBanner } from "@/components/sections/editorial-banner.tsx";
 import { PageHeader } from "@/components/sections/page-header.tsx";
 import { ButtonLink } from "@/components/ui/button.tsx";
 import { Container } from "@/components/ui/container.tsx";
@@ -45,6 +46,16 @@ export default async function InformasiHubPage({
       />
 
       <Container className="py-10 sm:py-14">
+        <div className="mb-8">
+          <EditorialBanner
+            eyebrow="INFORMATION HUB"
+            title="Kabar Terkini & Ruang Literasi Sekolah"
+            tagline="Transparan, Informatif, dan Terpercaya untuk Warga Sekolah."
+            description="Ikuti pengumuman resmi, dokumentasi kegiatan belajar, artikel pendidikan, agenda sekolah, serta capaian prestasi peserta didik."
+            icon={<Newspaper className="h-4 w-4" aria-hidden="true" />}
+          />
+        </div>
+
         <CategoryPills activeSlug="informasi" />
 
         {outcome.status === "error" ? (

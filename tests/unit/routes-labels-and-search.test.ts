@@ -86,7 +86,7 @@ describe("SITEMAP Route Inventory & Legacy URL Map", () => {
       "app/galeri/video/page.tsx",
       "app/layanan/page.tsx",
       "app/kontak/page.tsx",
-      "app/post/[id]/[slug]/page.tsx",
+      "app/[...slug]/page.tsx",
       "app/cari/page.tsx",
       "app/kebijakan-privasi/page.tsx",
       "app/sitemap/page.tsx",
@@ -100,7 +100,7 @@ describe("SITEMAP Route Inventory & Legacy URL Map", () => {
     }
   });
 
-  it("memetakan seluruh 12 post lama pada data/legacy-urls.json ke canonical /post/[id]/[slug]", () => {
+  it("memetakan seluruh 12 post lama pada data/legacy-urls.json ke canonical /[slug]", () => {
     const rawJson = fs.readFileSync(
       path.resolve(process.cwd(), "data/legacy-urls.json"),
       "utf-8",
@@ -112,7 +112,7 @@ describe("SITEMAP Route Inventory & Legacy URL Map", () => {
     assert.equal(Object.keys(parsed.posts).length, MOCK_POSTS.length);
     for (const post of MOCK_POSTS) {
       const legacyPath = new URL(post.legacyUrl).pathname;
-      assert.equal(parsed.posts[legacyPath], `/post/${post.id}/${post.slug}`);
+      assert.equal(parsed.posts[legacyPath], `/${post.slug}`);
     }
   });
 });

@@ -294,7 +294,7 @@ export default async function HomePage() {
                         </span>
                       </div>
                       <Link
-                        href={`/post/${priorityAnnouncement.id}/${priorityAnnouncement.slug}`}
+                        href={`/${priorityAnnouncement.slug}`}
                         className="mt-1 block font-heading text-sm font-bold text-foreground transition-colors hover:text-primary sm:text-base"
                       >
                         {priorityAnnouncement.title}
@@ -304,7 +304,7 @@ export default async function HomePage() {
 
                   <div className="shrink-0">
                     <ButtonLink
-                      href={`/post/${priorityAnnouncement.id}/${priorityAnnouncement.slug}`}
+                      href={`/${priorityAnnouncement.slug}`}
                       variant="secondary"
                     >
                       <span>Baca Pengumuman</span>
@@ -689,7 +689,7 @@ export default async function HomePage() {
                             )}
                           </div>
                           <Link
-                            href={`/post/${post.id}/${post.slug}`}
+                            href={`/${post.slug}`}
                             className="mt-2 block font-heading text-base font-bold text-foreground transition-colors hover:text-primary"
                           >
                             {post.title}
@@ -751,7 +751,7 @@ export default async function HomePage() {
                             </span>
                           </div>
                           <Link
-                            href={`/post/${post.id}/${post.slug}`}
+                            href={`/${post.slug}`}
                             className="mt-1.5 block font-heading text-base font-bold text-foreground transition-colors hover:text-primary"
                           >
                             {post.title}

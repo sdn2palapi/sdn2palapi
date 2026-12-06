@@ -23,7 +23,7 @@ export default function NotFoundPage() {
             <span>Kembali ke Beranda</span>
           </ButtonLink>
           <ButtonLink
-            href="/post/2272529838626729369/panduan-ptm-terbatas-di-tabalong"
+            href="/panduan-ptm-terbatas-di-tabalong"
             variant="secondary"
           >
             <Compass className="h-4 w-4" aria-hidden="true" />

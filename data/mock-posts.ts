@@ -294,7 +294,7 @@ export const MOCK_GALLERY_PHOTOS: GalleryPhotoItem[] = [
       "[Fixture M3 — Menunggu Foto Berizin] Dokumentasi pembiasaan pagi dan pelaksanaan upacara bendera bersama pendidik serta peserta didik.",
     dateLabel: "Januari 2026",
     categoryLabel: "Kegiatan Rutin",
-    postHref: "/post/3937205824892279683/kegiatan-pagi-ceria-dan-upacara-bendera",
+    postHref: "/kegiatan-pagi-ceria-dan-upacara-bendera",
     isMockFixture: true,
   },
   {
@@ -304,7 +304,7 @@ export const MOCK_GALLERY_PHOTOS: GalleryPhotoItem[] = [
       "[Fixture M3 — Menunggu Foto Berizin] Kebersamaan warga sekolah dalam kegiatan pembinaan iman dan takwa peserta didik.",
     dateLabel: "Januari 2026",
     categoryLabel: "Hari Besar",
-    postHref: "/post/5240950779793635680/kegiatan-peringatan-isra-mikraj-1447-h",
+    postHref: "/kegiatan-peringatan-isra-mikraj-1447-h",
     isMockFixture: true,
   },
   {
@@ -323,7 +323,7 @@ export const MOCK_GALLERY_PHOTOS: GalleryPhotoItem[] = [
       "[Fixture M3 — Menunggu Foto Berizin] Partisipasi warga SD Negeri 2 Palapi dalam memperingati Hari Pendidikan Nasional.",
     dateLabel: "Mei 2025",
     categoryLabel: "Nasional",
-    postHref: "/post/5144378021158515485/pentingnya-partisipasi-semesta-dalam",
+    postHref: "/pentingnya-partisipasi-semesta-dalam",
     isMockFixture: true,
   },
   {
@@ -342,7 +342,7 @@ export const MOCK_GALLERY_PHOTOS: GalleryPhotoItem[] = [
       "[Fixture M3 — Menunggu Foto Berizin] Kegiatan berbagi praktik baik dan peningkatan mutu pembelajaran dewan guru.",
     dateLabel: "Desember 2024",
     categoryLabel: "Pendidik",
-    postHref: "/post/4218635625932548343/menjadi-guru-penggerak-langkah-awal",
+    postHref: "/menjadi-guru-penggerak-langkah-awal",
     isMockFixture: true,
   },
 ];

@@ -34,7 +34,7 @@ export default async function GaleriFotoPage() {
             timeZone: "Asia/Makassar",
           }).format(new Date(post.publishedAt)),
           categoryLabel: "Galeri",
-          postHref: `/post/${post.id}/${post.slug}`,
+          postHref: `/${post.slug}`,
           isMockFixture: false,
         }))
       : [];

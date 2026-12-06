@@ -1,6 +1,7 @@
-import { ArrowRight, Images, Video } from "lucide-react";
+import { ArrowRight, Camera, Images, Video } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EditorialBanner } from "@/components/sections/editorial-banner.tsx";
 import { GalleryLightbox } from "@/components/sections/gallery-lightbox.tsx";
 import { PageHeader } from "@/components/sections/page-header.tsx";
 import { ButtonLink } from "@/components/ui/button.tsx";
@@ -30,6 +31,16 @@ export default function GaleriHubPage() {
       />
 
       <Container className="py-10 sm:py-14">
+        <div className="mb-8">
+          <EditorialBanner
+            eyebrow="SCHOOL MOMENTS"
+            title="Rekam Jejak Kebersamaan & Prestasi"
+            tagline="Every Moment Tells a Story of Growth."
+            description="Kumpulan dokumentasi aktivitas belajar, pembiasaan karakter, upacara, dan momen berharga warga SD Negeri 2 Palapi."
+            icon={<Camera className="h-4 w-4" aria-hidden="true" />}
+          />
+        </div>
+
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <Card interactive className="flex flex-col justify-between p-6 sm:p-7">
             <div>

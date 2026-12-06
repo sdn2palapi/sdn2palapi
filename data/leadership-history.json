@@ -1,0 +1,91 @@
+{
+  "eyebrow": "LEADERSHIP LEGACY",
+  "headline": "Tujuh Pemimpin, Satu Semangat Pengabdian.",
+  "narrative": "Berdasarkan informasi riwayat kepemimpinan yang tersedia, SD Negeri 2 Palapi telah dipimpin oleh tujuh kepala sekolah, dimulai dari Bapak Tamin hingga Ibu Hidayah Emilda, S.Pd.SD, MA. yang saat ini menjabat sebagai kepala sekolah. Setiap masa kepemimpinan menjadi bagian penting dari perjalanan dan pengabdian sekolah dalam mendukung penyelenggaraan pendidikan bagi masyarakat.",
+  "leaders": [
+    {
+      "sequence": 1,
+      "name": "Bapak Tamin",
+      "position": "Kepala SD Negeri 2 Palapi",
+      "period": null,
+      "status": "Kepala Sekolah Terdahulu",
+      "isCurrent": false,
+      "photoUrl": null,
+      "appointmentAuthority": null,
+      "appointmentDecree": null,
+      "appointmentDate": null
+    },
+    {
+      "sequence": 2,
+      "name": "Bapak Yohanes CB",
+      "position": "Kepala SD Negeri 2 Palapi",
+      "period": null,
+      "status": "Kepala Sekolah Terdahulu",
+      "isCurrent": false,
+      "photoUrl": null,
+      "appointmentAuthority": null,
+      "appointmentDecree": null,
+      "appointmentDate": null
+    },
+    {
+      "sequence": 3,
+      "name": "Ibu Tennariasi",
+      "position": "Kepala SD Negeri 2 Palapi",
+      "period": null,
+      "status": "Kepala Sekolah Terdahulu",
+      "isCurrent": false,
+      "photoUrl": null,
+      "appointmentAuthority": null,
+      "appointmentDecree": null,
+      "appointmentDate": null
+    },
+    {
+      "sequence": 4,
+      "name": "Bapak Hudari",
+      "position": "Kepala SD Negeri 2 Palapi",
+      "period": null,
+      "status": "Kepala Sekolah Terdahulu",
+      "isCurrent": false,
+      "photoUrl": null,
+      "appointmentAuthority": null,
+      "appointmentDecree": null,
+      "appointmentDate": null
+    },
+    {
+      "sequence": 5,
+      "name": "Bapak Fatur Rahman Sateri, S.Pd.",
+      "position": "Kepala SD Negeri 2 Palapi",
+      "period": null,
+      "status": "Kepala Sekolah Terdahulu",
+      "isCurrent": false,
+      "photoUrl": null,
+      "appointmentAuthority": null,
+      "appointmentDecree": null,
+      "appointmentDate": null
+    },
+    {
+      "sequence": 6,
+      "name": "Bapak H. Rakhmadi, S.Pd.",
+      "position": "Kepala SD Negeri 2 Palapi",
+      "period": null,
+      "status": "Kepala Sekolah Terdahulu",
+      "isCurrent": false,
+      "photoUrl": null,
+      "appointmentAuthority": null,
+      "appointmentDecree": null,
+      "appointmentDate": null
+    },
+    {
+      "sequence": 7,
+      "name": "Hidayah Emilda, S.Pd.SD, MA.",
+      "position": "Kepala SD Negeri 2 Palapi",
+      "period": "13 Maret 2023 – Sekarang",
+      "status": "Kepala Sekolah Aktif",
+      "isCurrent": true,
+      "photoUrl": "/images/kepala-sekolah.png",
+      "appointmentAuthority": "Bupati Tabalong",
+      "appointmentDecree": "800.1.3.3/75-KEP.MPKA/BKPSDM",
+      "appointmentDate": "13 Maret 2023"
+    }
+  ]
+}

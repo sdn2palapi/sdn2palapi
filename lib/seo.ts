@@ -53,7 +53,7 @@ export function buildArticleJsonLd(
   post: PublicPost,
 ): Record<string, unknown> {
   const cleanSiteUrl = siteUrl.replace(/\/$/, "");
-  const canonicalUrl = `${cleanSiteUrl}/post/${post.id}/${post.slug}`;
+  const canonicalUrl = `${cleanSiteUrl}/${post.slug}`;
 
   return {
     "@context": "https://schema.org",

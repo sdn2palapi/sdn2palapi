@@ -5,6 +5,7 @@ import Link from "next/link";
 import { InteractiveGlow } from "@/components/motion/interactive-glow.tsx";
 import { MotionSpotlight } from "@/components/motion/motion-spotlight.tsx";
 import { Reveal } from "@/components/motion/reveal.tsx";
+import { EditorialBanner } from "@/components/sections/editorial-banner.tsx";
 import { PageHeader } from "@/components/sections/page-header.tsx";
 import { Badge } from "@/components/ui/badge.tsx";
 import { ButtonLink } from "@/components/ui/button.tsx";
@@ -95,6 +96,14 @@ export default function StrukturOrganisasiPage() {
 
       <Container className="py-10 sm:py-14">
         <div className="mx-auto max-w-6xl space-y-10">
+          <EditorialBanner
+            eyebrow="LEADERSHIP & GOVERNANCE"
+            title="Tata Kelola & Sinergi Sekolah"
+            tagline="Bersama Melayani, Menuntun, dan Menginspirasi."
+            description="Pembagian peran kepemimpinan, kemitraan komite, pengelolaan dana pendidikan, kegiatan ekstrakurikuler, dan layanan administrasi sekolah."
+            icon={<Network className="h-4 w-4" aria-hidden="true" />}
+          />
+
           {/* Baris Pimpinan & Komite Sekolah Bersebelahan */}
           {topUnit && (
             <section aria-labelledby="pimpinan-chart-heading">

@@ -64,7 +64,7 @@ export default async function AgendaPage({ searchParams }: AgendaPageProps) {
           <>
             <div className="space-y-4">
               {outcome.page.items.map((post) => {
-                const canonicalHref = `/post/${post.id}/${post.slug}`;
+                const canonicalHref = `/${post.slug}`;
                 return (
                   <Card
                     key={post.id}

@@ -105,7 +105,7 @@ describe("Touch, Coarse Pointer & Reduced Motion Fallbacks", () => {
 
   it("menjaga halaman baca detail artikel bebas dari pointer tracking / tilt pada paragraf isi", () => {
     const postDetailSource = fs.readFileSync(
-      path.resolve(process.cwd(), "app/post/[id]/[slug]/page.tsx"),
+      path.resolve(process.cwd(), "app/[...slug]/page.tsx"),
       "utf-8",
     );
     assert.equal(postDetailSource.includes("TiltCardDecor"), false);

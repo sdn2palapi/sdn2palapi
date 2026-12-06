@@ -362,7 +362,7 @@ describe("Blogger HTTP Client & Query Layer Integration (Mocked Upstream)", () =
     );
     assert.equal(
       legacyResolved,
-      "/post/2272529838626729369/panduan-ptm-terbatas-di-tabalong",
+      "/panduan-ptm-terbatas-di-tabalong",
     );
   });
 });

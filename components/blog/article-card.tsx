@@ -16,7 +16,7 @@ interface ArticleCardProps {
  * maupun fallback visual lokal yang aman tanpa CLS.
  */
 export function ArticleCard({ post }: ArticleCardProps) {
-  const canonicalHref = `/post/${post.id}/${post.slug}`;
+  const canonicalHref = `/${post.slug}`;
 
   return (
     <Card

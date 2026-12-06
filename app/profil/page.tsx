@@ -11,9 +11,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { InteractiveGlow } from "@/components/motion/interactive-glow.tsx";
 import { Reveal } from "@/components/motion/reveal.tsx";
+import { EditorialBanner } from "@/components/sections/editorial-banner.tsx";
 import { PageHeader } from "@/components/sections/page-header.tsx";
 import { Card } from "@/components/ui/card.tsx";
 import { Container } from "@/components/ui/container.tsx";
+import leadershipHistoryJson from "@/data/leadership-history.json" with { type: "json" };
 import { SCHOOL_PROFILE, VERIFIED_SCHOOL_FACTS } from "@/data/school.ts";
 
 export const metadata: Metadata = {
@@ -34,8 +36,7 @@ const PROFILE_SUBPAGES = [
   {
     title: "Sejarah Sekolah",
     href: "/profil/sejarah",
-    description:
-      "Perjalanan hadirnya SD Negeri 2 Palapi dalam melayani pendidikan dasar masyarakat Desa Palapi.",
+    description: `Perjalanan SD Negeri 2 Palapi sejak 1984 dan riwayat ${leadershipHistoryJson.leaders.length} kepala sekolah yang mengabdi.`,
     icon: History,
   },
   {
@@ -79,6 +80,20 @@ export default function ProfilHubPage() {
       />
 
       <Container className="py-10 sm:py-14">
+        <div className="mb-8">
+          <EditorialBanner
+            eyebrow="OUR SCHOOL IDENTITY"
+            title="Berakar pada Nilai, Melangkah Menuju Masa Depan"
+            tagline="Rooted in Values. Ready for the Future."
+            description={`Mengenal jati diri, perjalanan pengabdian, tata kelola, serta lingkungan belajar ${SCHOOL_PROFILE.name}.`}
+            icon={<Building2 className="h-4 w-4" aria-hidden="true" />}
+            highlights={[
+              { label: "NPSN", value: SCHOOL_PROFILE.npsn },
+              { label: "Akreditasi", value: "Peringkat B" },
+            ]}
+          />
+        </div>
+
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {VERIFIED_SCHOOL_FACTS.map((fact) => (
             <Card key={fact.label} className="p-5">

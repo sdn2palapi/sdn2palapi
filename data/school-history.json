@@ -1,0 +1,47 @@
+{
+  "hero": {
+    "eyebrow": "OUR HERITAGE & JOURNEY",
+    "badge": "Sejarah Institusi",
+    "title": "Sejarah SD Negeri 2 Palapi",
+    "headline": "Berakar pada Nilai, Melangkah Menuju Masa Depan",
+    "taglineEn": "Rooted in Values. Ready for the Future.",
+    "taglineId": "Berakar pada nilai, siap menghadapi masa depan.",
+    "summary": "Perjalanan pengabdian SD Negeri 2 Palapi dalam melayani pendidikan dasar bagi masyarakat Desa Palapi, Kecamatan Muara Uya, Kabupaten Tabalong."
+  },
+  "chapters": [
+    {
+      "period": "Tahun 1984 — Awal Perjalanan",
+      "title": "Hadir Melayani Pendidikan Dasar Masyarakat",
+      "paragraphs": [
+        "SD Negeri 2 Palapi merupakan satuan pendidikan dasar negeri yang berlokasi di Jalan Budi Utomo, Desa Palapi, Kecamatan Muara Uya, Kabupaten Tabalong, Provinsi Kalimantan Selatan.",
+        "Berdasarkan data pendirian sekolah yang tercatat pada tahun 1984, SD Negeri 2 Palapi telah menjadi bagian dari perjalanan pendidikan masyarakat sekitar selama lebih dari empat dekade.",
+        "Kehadiran sekolah ini memiliki arti penting dalam menyediakan akses pendidikan dasar bagi anak-anak serta mendukung upaya mencerdaskan kehidupan bangsa."
+      ]
+    },
+    {
+      "period": "Perjalanan & Pengabdian",
+      "title": "Penguatan Mutu & Capaian Akreditasi Sekolah",
+      "paragraphs": [
+        "Seiring dengan perkembangan zaman, SD Negeri 2 Palapi terus berupaya meningkatkan kualitas layanan pendidikan melalui pengembangan kompetensi pendidik, peningkatan sarana dan prasarana, serta penyelenggaraan pembelajaran yang berorientasi pada kebutuhan peserta didik.",
+        "Perjalanan sekolah merupakan bagian dari dedikasi para kepala sekolah, guru, tenaga kependidikan, orang tua, dan masyarakat yang bersama-sama memberikan kontribusi bagi kemajuan pendidikan.",
+        "Pada tahun 2021, SD Negeri 2 Palapi tercatat memperoleh akreditasi B berdasarkan Surat Keputusan Nomor 1347/BAN-SM/SK/2021, dan kembali meraih Peringkat Akreditasi B berdasarkan Keputusan Ketua BSANP Nomor 031/BSANP/K/SK/2026 yang berlaku hingga 31 Desember 2031."
+      ]
+    },
+    {
+      "period": "Melangkah Menuju Era Digital",
+      "title": "Adaptif, Inovatif, dan Terbuka",
+      "paragraphs": [
+        "Menghadapi perkembangan teknologi dan tantangan pendidikan abad ke-21, SD Negeri 2 Palapi berupaya membangun lingkungan pendidikan yang adaptif, inovatif, dan tetap berlandaskan nilai-nilai karakter serta kearifan lokal.",
+        "Pengembangan website resmi sekolah beserta ekosistem layanan digital seperti BATAMU, Portal Inspirasi Digital (PID), dan SIBUJUR menjadi langkah nyata menuju transformasi digital, keterbukaan informasi, dan penguatan komunikasi antara sekolah dengan masyarakat."
+      ]
+    },
+    {
+      "period": "Membangun Masa Depan",
+      "title": "Lingkungan Belajar yang Aman, Inklusif, & Bermakna",
+      "paragraphs": [
+        "SD Negeri 2 Palapi berkomitmen untuk terus bertumbuh sebagai lingkungan pendidikan yang aman, menyenangkan, inklusif, dan bermakna bagi setiap peserta didik.",
+        "Dengan semangat kolaborasi dan pengabdian, SD Negeri 2 Palapi melangkah menuju masa depan tanpa melupakan nilai-nilai yang menjadi fondasi perjalanan pendidikannya."
+      ]
+    }
+  ]
+}

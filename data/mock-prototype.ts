@@ -20,7 +20,7 @@ export const PROTOTYPE_AGENDA: AgendaItem[] = listMockPostsByCategory(
     post.eventDateLabel ?? "Tanggal kegiatan mengacu pada isi pengumuman resmi",
   publishedAt: post.publishedAt,
   location: "Lingkungan SD Negeri 2 Palapi",
-  href: `/post/${post.id}/${post.slug}`,
+  href: `/${post.slug}`,
   isPrototypeMock: Boolean(post.isPrototypeMock),
 }));
 
@@ -30,7 +30,7 @@ export const PROTOTYPE_ACHIEVEMENTS: AchievementItem[] =
     title: post.title,
     levelLabel: post.achievementLevel ?? "Capaian Sekolah",
     yearLabel: formatDateWita(post.publishedAt),
-    href: `/post/${post.id}/${post.slug}`,
+    href: `/${post.slug}`,
     isPrototypeMock: Boolean(post.isPrototypeMock),
   }));
 

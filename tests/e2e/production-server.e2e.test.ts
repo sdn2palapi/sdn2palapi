@@ -124,10 +124,9 @@ describe("Production Server End-to-End QA Suite (M7)", () => {
     assert.equal(robotsTxt.includes("Disallow: /cari"), true);
   });
 
-  it("menyajikan detail artikel live Blogger, JSON-LD Article/Breadcrumb, canonical, dan tidak membocorkan API key", async () => {
+  it("menyajikan detail artikel live Blogger di /[slug], JSON-LD Article/Breadcrumb, canonical, dan tidak membocorkan API key", async () => {
     const apiKey = process.env.BLOGGER_API_KEY?.trim() ?? "";
-    const detailPath =
-      "/post/2272529838626729369/panduan-ptm-terbatas-di-tabalong";
+    const detailPath = "/panduan-ptm-terbatas-di-tabalong";
     const res = await fetch(`${BASE_URL}${detailPath}`);
     assert.equal(res.status, 200);
     const html = await res.text();
@@ -144,23 +143,23 @@ describe("Production Server End-to-End QA Suite (M7)", () => {
       );
     }
 
-    // Slug yang berubah harus redirect permanen ke slug canonical tanpa loop
-    const oldSlugRes = await fetch(
+    // URL lama /post/[id]/[slug] harus redirect permanen 308 ke canonical /[slug]
+    const oldPostRes = await fetch(
       `${BASE_URL}/post/2272529838626729369/slug-lama-berbeda`,
       { redirect: "manual" },
     );
     assert.equal(
-      oldSlugRes.status === 308 || oldSlugRes.status === 301,
+      oldPostRes.status === 308 || oldPostRes.status === 301,
       true,
     );
-    assert.equal(oldSlugRes.headers.get("location"), detailPath);
+    assert.equal(oldPostRes.headers.get("location"), detailPath);
   });
 
   it("mengalihkan URL Blogger lama (/YYYY/MM/*.html, /p/*.html, /search/label/*) secara permanen dalam 1 langkah tanpa loop", async () => {
     const legacyCases: Array<[string, string]> = [
       [
         "/2026/09/panduan-ptm-terbatas-di-tabalong.html",
-        "/post/2272529838626729369/panduan-ptm-terbatas-di-tabalong",
+        "/panduan-ptm-terbatas-di-tabalong",
       ],
       ["/p/kontak.html", "/kontak"],
       ["/p/about.html", "/profil"],
@@ -214,6 +213,11 @@ describe("Production Server End-to-End QA Suite (M7)", () => {
       `${BASE_URL}/post/8888888888888888888/tidak-ditemukan`,
     );
     assert.equal(notFoundRes.status, 404);
+
+    const notFoundSlugRes = await fetch(
+      `${BASE_URL}/artikel-tidak-pernah-ada-xyz999`,
+    );
+    assert.equal(notFoundSlugRes.status, 404);
   });
 
   it("merender komponen peningkatan UI/UX beranda (Floating Nav, Hero Search, Editorial Grid, Trending 01-06) serta pencarian berbasis label", async () => {
@@ -294,6 +298,17 @@ describe("Production Server End-to-End QA Suite (M7)", () => {
     ).text();
     assert.equal(sarprasHtml.includes("Ruang Belajar, Ruang Bertumbuh"), true);
     assert.equal(sarprasHtml.includes("Tersedia"), true);
+
+    const sejarahHtml = await (await fetch(`${BASE_URL}/profil/sejarah`)).text();
+    assert.equal(
+      sejarahHtml.includes("Tujuh Pemimpin, Satu Semangat Pengabdian."),
+      true,
+    );
+    const idxFatur = sejarahHtml.indexOf("Bapak Fatur Rahman Sateri, S.Pd.");
+    const idxRakhmadi = sejarahHtml.indexOf("Bapak H. Rakhmadi, S.Pd.");
+    const idxEmilda = sejarahHtml.lastIndexOf("Hidayah Emilda, S.Pd.SD, MA.");
+    assert.ok(idxFatur > 0 && idxRakhmadi > idxFatur && idxEmilda > idxRakhmadi);
+    assert.equal(sejarahHtml.includes("Enam Pemimpin"), false);
     assert.equal(homeHtml.includes("MfyTech"), true);
     assert.equal(homeHtml.includes('aria-label="Kembali ke atas halaman"'), true);
 

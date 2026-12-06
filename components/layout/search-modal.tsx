@@ -157,7 +157,7 @@ export function SearchModal({
 
   function openPost(post: HeroSearchItem) {
     onClose();
-    router.push(`/post/${post.id}/${post.slug}`);
+    router.push(`/${post.slug}`);
   }
 
   function openFullSearchPage(targetQuery: string) {

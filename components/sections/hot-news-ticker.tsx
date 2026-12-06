@@ -18,7 +18,7 @@ export async function HotNewsTicker() {
     posts.map((post) => (
       <li key={`${hidden ? "dup" : "main"}-${post.id}`} className="shrink-0">
         <Link
-          href={`/post/${post.id}/${post.slug}`}
+          href={`/${post.slug}`}
           tabIndex={hidden ? -1 : undefined}
           className="group/item inline-flex items-center gap-2.5 rounded-full px-1 text-sm text-on-deep transition-colors hover:text-on-deep-accent"
         >

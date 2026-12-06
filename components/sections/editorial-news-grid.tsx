@@ -30,7 +30,7 @@ export function EditorialNewsGrid({ posts }: EditorialNewsGridProps) {
 
   if (!featured) return null;
 
-  const featuredHref = `/post/${featured.id}/${featured.slug}`;
+  const featuredHref = `/${featured.slug}`;
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
@@ -131,7 +131,7 @@ export function EditorialNewsGrid({ posts }: EditorialNewsGridProps) {
       {/* KOLOM KANAN: ASYMMETRIC SUPPORTING ARTICLES STACK */}
       <div className="flex flex-col justify-between gap-4 lg:col-span-5">
         {supporting.map((post, idx) => {
-          const href = `/post/${post.id}/${post.slug}`;
+          const href = `/${post.slug}`;
           return (
             <Reveal key={post.id} staggerIndex={idx + 1} className="flex-1">
               <InteractiveGlow className="h-full">

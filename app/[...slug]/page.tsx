@@ -7,15 +7,17 @@ import { CopyLinkButton } from "@/components/blog/copy-link-button.tsx";
 import { LabelLink } from "@/components/blog/label-link.tsx";
 import { PostViewTracker } from "@/components/blog/post-view-tracker.tsx";
 import { Badge } from "@/components/ui/badge.tsx";
-import { resolveLabelHref } from "@/data/labels.ts";
 import { Breadcrumb } from "@/components/ui/breadcrumb.tsx";
 import { ButtonLink } from "@/components/ui/button.tsx";
 import { Container } from "@/components/ui/container.tsx";
 import { ErrorState } from "@/components/ui/feedback-state.tsx";
+import { resolveLabelHref } from "@/data/labels.ts";
 import { formatDateWita } from "@/data/mock-posts.ts";
 import {
   queryPostDetailById,
+  queryPostDetailBySlug,
   queryRelatedPosts,
+  resolveCanonicalFromLegacyPath,
 } from "@/lib/blogger/queries.ts";
 import { parsePublicEnv } from "@/lib/env.ts";
 import { sanitizeBloggerHtml } from "@/lib/security/sanitize-html.ts";
@@ -25,18 +27,31 @@ import {
   serializeSafeJsonLd,
 } from "@/lib/seo.ts";
 
-interface PostDetailPageProps {
+interface CatchAllArticleRouteProps {
   params: Promise<{
-    id: string;
-    slug: string;
+    slug: string[];
   }>;
+}
+
+function isLegacyBloggerDatePath(segments: string[]): boolean {
+  if (segments.length !== 3) return false;
+  const [year, month, file] = segments;
+  return (
+    /^\d{4}$/.test(year ?? "") &&
+    /^\d{2}$/.test(month ?? "") &&
+    (file ?? "").toLowerCase().endsWith(".html")
+  );
 }
 
 export async function generateMetadata({
   params,
-}: PostDetailPageProps): Promise<Metadata> {
-  const { id } = await params;
-  const outcome = await queryPostDetailById(id);
+}: CatchAllArticleRouteProps): Promise<Metadata> {
+  const { slug } = await params;
+  if (slug.length !== 1 || !slug[0]) {
+    return { title: "Halaman Tidak Ditemukan" };
+  }
+
+  const outcome = await queryPostDetailBySlug(slug[0]);
 
   if (outcome.status !== "ok") {
     return {
@@ -48,7 +63,7 @@ export async function generateMetadata({
   }
 
   const { post } = outcome;
-  const canonicalPath = `/post/${post.id}/${post.slug}`;
+  const canonicalPath = `/${post.slug}`;
 
   return {
     title: post.title,
@@ -67,9 +82,54 @@ export async function generateMetadata({
   };
 }
 
-export default async function PostDetailPage({ params }: PostDetailPageProps) {
-  const { id, slug } = await params;
-  const outcome = await queryPostDetailById(id);
+export default async function CatchAllArticlePage({
+  params,
+}: CatchAllArticleRouteProps) {
+  const { slug } = await params;
+
+  // 0. URL lama portal: /post/[id]/[slug] -> 308 permanen ke /[slug]
+  if (slug.length === 3 && slug[0] === "post" && slug[1]) {
+    const legacyOutcome = await queryPostDetailById(slug[1]);
+    if (legacyOutcome.status === "not_found") {
+      notFound();
+    }
+    if (legacyOutcome.status === "error") {
+      return (
+        <Container className="py-12 sm:py-16">
+          <div className="mx-auto max-w-2xl">
+            <ErrorState
+              title="Artikel belum dapat dimuat saat ini."
+              description={legacyOutcome.message}
+            />
+            <div className="mt-6 text-center">
+              <ButtonLink href="/informasi" variant="secondary">
+                ← Kembali ke Pusat Informasi
+              </ButtonLink>
+            </div>
+          </div>
+        </Container>
+      );
+    }
+    permanentRedirect(`/${legacyOutcome.post.slug}`);
+  }
+
+  // 1. URL Blogger lama: /YYYY/MM/judul-artikel.html -> 308 ke /[slug]
+  if (isLegacyBloggerDatePath(slug)) {
+    const legacyPath = `/${slug.join("/")}`;
+    const destination = await resolveCanonicalFromLegacyPath(legacyPath);
+    if (!destination) {
+      notFound();
+    }
+    permanentRedirect(destination);
+  }
+
+  // 2. Hanya 1 segmen (/[slug]) yang valid sebagai halaman artikel canonical
+  if (slug.length !== 1 || !slug[0]) {
+    notFound();
+  }
+
+  const requestedSlug = slug[0];
+  const outcome = await queryPostDetailBySlug(requestedSlug);
 
   if (outcome.status === "not_found") {
     notFound();
@@ -95,9 +155,9 @@ export default async function PostDetailPage({ params }: PostDetailPageProps) {
   }
 
   const { post } = outcome;
-  const canonicalPath = `/post/${post.id}/${post.slug}`;
+  const canonicalPath = `/${post.slug}`;
 
-  if (slug !== post.slug) {
+  if (requestedSlug !== post.slug) {
     permanentRedirect(canonicalPath);
   }
 
