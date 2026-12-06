@@ -106,6 +106,8 @@ const nextConfig: NextConfig = {
       { source: "/search/label/Agenda", destination: "/agenda", permanent: true },
       { source: "/search/label/Prestasi", destination: "/prestasi", permanent: true },
       { source: "/search/label/Galeri", destination: "/galeri/foto", permanent: true },
+      { source: "/search/label/Foto", destination: "/galeri/foto", permanent: true },
+      { source: "/search/label/Video", destination: "/galeri/video", permanent: true },
       {
         source: "/search",
         has: [{ type: "query" as const, key: "q" }],

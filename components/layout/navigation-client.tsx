@@ -46,9 +46,9 @@ export function NavigationClient({
   const [openDesktopIndex, setOpenDesktopIndex] = useState<number | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
-  const [openMobileAccordions, setOpenMobileAccordions] = useState<
-    Record<string, boolean>
-  >({});
+  const [openMobileAccordionHref, setOpenMobileAccordionHref] = useState<
+    string | null
+  >(null);
 
   const navContainerRef = useRef<HTMLDivElement>(null);
   const desktopTriggerRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -159,14 +159,11 @@ export function NavigationClient({
   }, [mobileOpen]);
 
   function openMobileDrawer() {
-    // Otomatis buka akordeon menu yang sedang aktif agar pengguna langsung melihat posisinya
-    const initialAccordions: Record<string, boolean> = {};
-    for (const item of items) {
-      if (item.children?.length && isRouteActive(pathname, item)) {
-        initialAccordions[item.href] = true;
-      }
-    }
-    setOpenMobileAccordions((prev) => ({ ...prev, ...initialAccordions }));
+    // Otomatis buka hanya akordeon menu yang sedang aktif (menutup yang lain)
+    const activeParent = items.find(
+      (item) => item.children?.length && isRouteActive(pathname, item),
+    );
+    setOpenMobileAccordionHref(activeParent?.href ?? null);
     setMobileOpen(true);
   }
 
@@ -178,10 +175,7 @@ export function NavigationClient({
   }
 
   function toggleMobileAccordion(href: string) {
-    setOpenMobileAccordions((prev) => ({
-      ...prev,
-      [href]: !prev[href],
-    }));
+    setOpenMobileAccordionHref((prev) => (prev === href ? null : href));
   }
 
   const drawerPortal =
@@ -267,7 +261,7 @@ export function NavigationClient({
                       item.children && item.children.length > 0,
                     );
                     const active = isRouteActive(pathname, item);
-                    const expanded = Boolean(openMobileAccordions[item.href]);
+                    const expanded = openMobileAccordionHref === item.href;
                     const panelId = `mobile-submenu-${item.label.toLowerCase().replace(/\s+/g, "-")}`;
 
                     return (

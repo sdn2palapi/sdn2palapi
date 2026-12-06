@@ -6,6 +6,7 @@ import {
 } from "../../data/labels.ts";
 import type { PublicPost } from "../../types/portal.ts";
 import { sanitizeUrl } from "../security/safe-url.ts";
+import { extractYouTubeVideoId } from "../landing-helpers.ts";
 import { sanitizeBloggerHtml } from "../security/sanitize-html.ts";
 import {
   APPROVED_BLOGGER_IMAGE_HOSTS,
@@ -149,6 +150,8 @@ export function normalizeBloggerPost(
     sanitizeUrl(item.url, { allowRelative: false }) ??
     `https://www.sdn2palapi.sch.id/${slug}`;
 
+  const youtubeVideoId = extractYouTubeVideoId(item.content ?? "");
+
   const dto: PublicPost = {
     id: String(item.id),
     slug,
@@ -163,6 +166,7 @@ export function normalizeBloggerPost(
     isFeatured: isFeaturedLabelPresent(labels),
     primaryCategory: resolvePrimaryCategory(labels),
     thumbnailUrl: extractSafeThumbnailUrl(item),
+    ...(youtubeVideoId ? { youtubeVideoId } : {}),
     legacyUrl: safeLegacyUrl,
     isPrototypeMock: false,
   };

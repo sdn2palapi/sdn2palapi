@@ -33,7 +33,8 @@ export default async function GaleriFotoPage() {
             year: "numeric",
             timeZone: "Asia/Makassar",
           }).format(new Date(post.publishedAt)),
-          categoryLabel: "Galeri",
+          categoryLabel: "Galeri Foto",
+          thumbnailUrl: post.thumbnailUrl ?? undefined,
           postHref: `/${post.slug}`,
           isMockFixture: false,
         }))
@@ -75,7 +76,7 @@ export default async function GaleriFotoPage() {
         {photosToDisplay.length === 0 ? (
           <EmptyState
             title="Belum ada album foto yang dipublikasikan."
-            description="Dokumentasi foto kegiatan sekolah akan tampil secara otomatis setelah diterbitkan di Blogger menggunakan label Galeri."
+            description="Dokumentasi foto kegiatan sekolah akan tampil secara otomatis setelah diterbitkan di Blogger menggunakan label Galeri atau Foto."
             actionLabel="Lihat Berita Kegiatan"
             actionHref="/berita"
           />

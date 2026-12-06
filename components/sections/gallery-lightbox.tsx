@@ -7,6 +7,7 @@ import {
   Images,
   X,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -108,14 +109,25 @@ export function GalleryLightbox({ items }: GalleryLightboxProps) {
               aria-label={`Perbesar dokumentasi: ${item.title}`}
               className="relative aspect-[4/3] w-full overflow-hidden border-b border-border bg-surface-muted text-left"
             >
-              <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-accent via-surface-muted to-surface-muted p-6 text-center transition-transform duration-300 group-hover:scale-[1.035]">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-surface text-primary shadow-xs">
-                  <Images className="h-6 w-6" aria-hidden="true" />
+              {item.thumbnailUrl ? (
+                <Image
+                  src={item.thumbnailUrl}
+                  alt={item.title}
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-300 ease-[var(--ease-out-smooth)] group-hover:scale-[1.035]"
+                />
+              ) : (
+                <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-accent via-surface-muted to-surface-muted p-6 text-center transition-transform duration-300 group-hover:scale-[1.035]">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-surface text-primary shadow-xs">
+                    <Images className="h-6 w-6" aria-hidden="true" />
+                  </div>
+                  <span className="mt-3 text-xs font-medium text-muted-foreground">
+                    Klik untuk membuka pratinjau penuh
+                  </span>
                 </div>
-                <span className="mt-3 text-xs font-medium text-muted-foreground">
-                  Klik untuk membuka pratinjau penuh
-                </span>
-              </div>
+              )}
               <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap gap-1.5">
                 <Badge variant="emerald">{item.categoryLabel}</Badge>
                 {item.isMockFixture && (
@@ -176,18 +188,30 @@ export function GalleryLightbox({ items }: GalleryLightboxProps) {
               </button>
             </div>
 
-            <div className="flex aspect-video flex-col items-center justify-center bg-gradient-to-br from-panel-from via-panel-via to-deep p-8 text-center text-white">
-              <Images
-                className="h-14 w-14 text-on-deep-accent"
-                aria-hidden="true"
-              />
-              <p className="mt-4 font-heading text-xl font-bold">
-                {activeItem.title}
-              </p>
-              <p className="mt-2 max-w-lg text-sm text-on-deep">
-                {activeItem.caption}
-              </p>
-            </div>
+            {activeItem.thumbnailUrl ? (
+              <div className="relative aspect-video w-full bg-surface-muted">
+                <Image
+                  src={activeItem.thumbnailUrl}
+                  alt={activeItem.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 768px"
+                  className="object-contain"
+                />
+              </div>
+            ) : (
+              <div className="flex aspect-video flex-col items-center justify-center bg-gradient-to-br from-panel-from via-panel-via to-deep p-8 text-center text-white">
+                <Images
+                  className="h-14 w-14 text-on-deep-accent"
+                  aria-hidden="true"
+                />
+                <p className="mt-4 font-heading text-xl font-bold">
+                  {activeItem.title}
+                </p>
+                <p className="mt-2 max-w-lg text-sm text-on-deep">
+                  {activeItem.caption}
+                </p>
+              </div>
+            )}
 
             <div className="flex flex-wrap items-center justify-between gap-3 bg-surface px-5 py-4">
               <div className="flex items-center gap-2">

@@ -116,3 +116,15 @@ export function partitionEditorialPosts(posts: readonly PublicPost[]): {
 
   return { featured, supporting };
 }
+
+/**
+ * Mengekstrak ID video YouTube (11 karakter) dari URL atau iframe embed di HTML Blogger.
+ * Mendukung youtube.com/watch?v=..., youtu.be/..., youtube.com/embed/..., dan youtube.com/shorts/...
+ */
+export function extractYouTubeVideoId(rawHtmlOrUrl: string): string | null {
+  if (!rawHtmlOrUrl) return null;
+  const match = rawHtmlOrUrl.match(
+    /(?:youtube\.com\/(?:watch\?(?:[^"'\s]*&)?v=|embed\/|shorts\/)|youtube-nocookie\.com\/embed\/|youtu\.be\/)([A-Za-z0-9_-]{11})/i,
+  );
+  return match?.[1] ?? null;
+}

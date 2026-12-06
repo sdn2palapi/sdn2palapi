@@ -6,7 +6,8 @@ export type CategorySlug =
   | "pengumuman"
   | "agenda"
   | "prestasi"
-  | "galeri-foto";
+  | "galeri-foto"
+  | "galeri-video";
 
 export interface NavChildItem {
   label: string;
@@ -44,6 +45,7 @@ export interface PublicPost {
     href: string;
   };
   thumbnailUrl: string | null;
+  youtubeVideoId?: string;
   legacyUrl: string;
   isPrototypeMock?: boolean;
 }
@@ -100,6 +102,7 @@ export interface GalleryPhotoItem {
   caption: string;
   dateLabel: string;
   categoryLabel: string;
+  thumbnailUrl?: string;
   postHref?: string;
   isMockFixture: boolean;
 }

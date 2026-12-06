@@ -8,6 +8,7 @@ import {
   selectTrendingPosts,
 } from "../../data/trending.ts";
 import {
+  extractYouTubeVideoId,
   filterHeroSearchSuggestions,
   formatSectionNumber,
   type HeroSearchItem,
@@ -136,5 +137,25 @@ describe("Landing Page UI/UX Enhancements — Pure Logic Contracts", () => {
       merged.some((p) => p.labels.includes("Parenting")),
       true,
     );
+  });
+
+  it("mengekstrak ID video YouTube dari tautan watch, youtu.be, embed, dan shorts", () => {
+    assert.equal(
+      extractYouTubeVideoId("https://www.youtube.com/watch?v=dQw4w9WgXcQ"),
+      "dQw4w9WgXcQ",
+    );
+    assert.equal(
+      extractYouTubeVideoId("https://youtu.be/dQw4w9WgXcQ?si=abc"),
+      "dQw4w9WgXcQ",
+    );
+    assert.equal(
+      extractYouTubeVideoId('<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>'),
+      "dQw4w9WgXcQ",
+    );
+    assert.equal(
+      extractYouTubeVideoId("https://www.youtube.com/shorts/dQw4w9WgXcQ"),
+      "dQw4w9WgXcQ",
+    );
+    assert.equal(extractYouTubeVideoId("https://example.com/video.mp4"), null);
   });
 });

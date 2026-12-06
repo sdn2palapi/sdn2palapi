@@ -72,7 +72,16 @@ export const CATEGORY_DEFINITIONS: Record<CategorySlug, CategoryDefinition> = {
     href: "/galeri/foto",
     description:
       "Dokumentasi kegiatan belajar mengajar dan kebersamaan di lingkungan sekolah.",
-    bloggerLabels: ["Galeri"],
+    bloggerLabels: ["Galeri", "Foto"],
+    priority: "P1",
+  },
+  "galeri-video": {
+    slug: "galeri-video",
+    label: "Galeri Video",
+    href: "/galeri/video",
+    description:
+      "Dokumentasi video kegiatan sekolah yang dipublikasikan melalui label Video di Blogger.",
+    bloggerLabels: ["Video"],
     priority: "P1",
   },
 };
