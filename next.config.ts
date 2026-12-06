@@ -15,7 +15,7 @@ function buildContentSecurityPolicy(): string {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: https://blogger.googleusercontent.com https://1.bp.blogspot.com https://2.bp.blogspot.com https://3.bp.blogspot.com https://4.bp.blogspot.com https://lh3.googleusercontent.com",
     "font-src 'self' data:",
-    "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
+    "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://maps.google.com https://www.google.com",
     "connect-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",

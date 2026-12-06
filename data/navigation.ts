@@ -132,6 +132,32 @@ export const MAIN_NAVIGATION: NavItem[] = [
     href: "/layanan",
     priority: "P1",
     enabled: true,
+    children: [
+      {
+        label: "BATAMU — Buku Tamu Digital",
+        href: "https://batamu.sdn2palapi.sch.id/",
+        description: "Pencatatan kunjungan tamu & wali murid secara digital",
+        external: true,
+        priority: "P1",
+        enabled: true,
+      },
+      {
+        label: "PID — Portal Inspirasi Digital",
+        href: "https://pid.sdn2palapi.sch.id/",
+        description: "Media berbagi praktik baik & kreativitas pendidikan",
+        external: true,
+        priority: "P1",
+        enabled: true,
+      },
+      {
+        label: "SIBUJUR — Sistem Bukti & Jejak Surat",
+        href: "https://sibujur.sdn2palapi.sch.id/",
+        description: "Pengarsipan & pelacakan jejak persuratan sekolah",
+        external: true,
+        priority: "P1",
+        enabled: true,
+      },
+    ],
   },
   {
     label: "Kontak",

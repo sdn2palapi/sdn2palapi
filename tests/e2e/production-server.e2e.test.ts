@@ -265,6 +265,35 @@ describe("Production Server End-to-End QA Suite (M7)", () => {
     ).text();
     assert.equal(sambutanHtml.includes("warahmatullahi wabarakatuh"), true);
     assert.equal(sambutanHtml.includes("[Nama Kepala Sekolah"), false);
+
+    // 9. Layanan Digital (BATAMU, PID, SIBUJUR) & Sarana Prasarana & Struktur Organisasi
+    const layananHtml = await (await fetch(`${BASE_URL}/layanan`)).text();
+    assert.equal(layananHtml.includes("BATAMU"), true);
+    assert.equal(layananHtml.includes("PID"), true);
+    assert.equal(layananHtml.includes("SIBUJUR"), true);
+    assert.equal(layananHtml.includes("https://batamu.sdn2palapi.sch.id/"), true);
+
+    const orgHtml = await (
+      await fetch(`${BASE_URL}/profil/struktur-organisasi`)
+    ).text();
+    assert.equal(orgHtml.includes("Hidayah Emilda"), true);
+    assert.equal(orgHtml.includes("Bendahara BOSP"), true);
+    assert.equal(orgHtml.includes("Hairul Amin"), true);
+    assert.equal(orgHtml.includes("Bendahara BOSDA"), true);
+    assert.equal(orgHtml.includes("Eddy Irawan"), true);
+    assert.equal(orgHtml.includes("Alfian Noor Arnaim"), true);
+    assert.equal(orgHtml.includes("Siti Norhalimah"), true);
+    assert.equal(orgHtml.includes("Nor Azizah"), true);
+    assert.equal(orgHtml.includes("Basiah"), true);
+
+    const kontakHtml = await (await fetch(`${BASE_URL}/kontak`)).text();
+    assert.equal(kontakHtml.includes("maps.google.com/maps"), true);
+
+    const sarprasHtml = await (
+      await fetch(`${BASE_URL}/profil/sarana-prasarana`)
+    ).text();
+    assert.equal(sarprasHtml.includes("Ruang Belajar, Ruang Bertumbuh"), true);
+    assert.equal(sarprasHtml.includes("Tersedia"), true);
     assert.equal(homeHtml.includes("MfyTech"), true);
     assert.equal(homeHtml.includes('aria-label="Kembali ke atas halaman"'), true);
 

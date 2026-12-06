@@ -12,6 +12,7 @@ export interface NavChildItem {
   label: string;
   href: string;
   description?: string;
+  external?: boolean;
   priority: FeaturePriority;
   enabled: boolean;
 }

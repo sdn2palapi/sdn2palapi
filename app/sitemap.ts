@@ -13,7 +13,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const item of getActiveNavigation()) {
     staticPaths.add(item.href);
     for (const child of item.children ?? []) {
-      staticPaths.add(child.href);
+      if (!child.external && child.href.startsWith("/")) {
+        staticPaths.add(child.href);
+      }
     }
   }
 

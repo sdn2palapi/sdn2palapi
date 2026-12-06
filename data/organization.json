@@ -1,0 +1,103 @@
+{
+  "hero": {
+    "badge": "Tata Kelola Sekolah",
+    "title": "Struktur Organisasi Sekolah",
+    "description": "Susunan kepemimpinan, komite sekolah, pengelolaan keuangan, sarana prasarana, koordinator kegiatan, pendidik, dan tenaga kependidikan SD Negeri 2 Palapi."
+  },
+  "reportingNote": "Garis pelaporan dan pembagian tugas tambahan dapat disesuaikan mengikuti SK Pembagian Tugas tahun ajaran berjalan tanpa menggandakan profil individu.",
+  "units": [
+    {
+      "id": "kepala-sekolah",
+      "roleTitle": "Kepala Sekolah",
+      "category": "Pimpinan",
+      "reportsTo": null,
+      "memberId": "gtk-kepala-sekolah",
+      "responsibility": "Penanggung jawab utama kepemimpinan pembelajaran, pengelolaan manajerial, supervisi guru dan tendik, serta pengembangan mutu SD Negeri 2 Palapi.",
+      "additionalResponsibilities": []
+    },
+    {
+      "id": "komite-sekolah",
+      "roleTitle": "Komite Sekolah",
+      "category": "Mitra Strategis",
+      "reportsTo": null,
+      "partnerWith": "kepala-sekolah",
+      "memberId": null,
+      "holderFallback": "Perwakilan Orang Tua & Tokoh Masyarakat",
+      "responsibility": "Mitra pertimbangan, dukungan, dan pengawasan layanan pendidikan bersama Kepala Sekolah dan warga sekolah.",
+      "additionalResponsibilities": []
+    },
+    {
+      "id": "bendahara-bosp",
+      "roleTitle": "Bendahara BOSP",
+      "category": "Pengelolaan Keuangan",
+      "reportsTo": "kepala-sekolah",
+      "memberId": "gtk-guru-pjok",
+      "responsibility": "Perencanaan, pembukuan, pelaporan, dan transparansi pengelolaan dana Bantuan Operasional Satuan Pendidikan (BOSP).",
+      "additionalResponsibilities": []
+    },
+    {
+      "id": "bendahara-bosda",
+      "roleTitle": "Bendahara BOSDA",
+      "category": "Pengelolaan Keuangan",
+      "reportsTo": "kepala-sekolah",
+      "memberId": "gtk-guru-kelas-5",
+      "responsibility": "Pengelolaan administrasi, pencatatan, dan pertanggungjawaban dana Bantuan Operasional Sekolah Daerah (BOSDA).",
+      "additionalResponsibilities": []
+    },
+    {
+      "id": "kepramukaan-sarpras",
+      "roleTitle": "Koordinator Kepramukaan & Sarana Prasarana",
+      "category": "Pengembangan & Aset",
+      "reportsTo": "kepala-sekolah",
+      "memberId": "gtk-guru-kelas-6",
+      "responsibility": "Pembinaan kegiatan kepramukaan peserta didik serta pengelolaan, inventarisasi, dan pemeliharaan sarana prasarana sekolah.",
+      "additionalResponsibilities": [
+        "Kepramukaan",
+        "Sarana dan Prasarana"
+      ]
+    },
+    {
+      "id": "kesenian",
+      "roleTitle": "Koordinator Bidang Kesenian",
+      "category": "Ekstrakurikuler",
+      "reportsTo": "kepala-sekolah",
+      "memberId": "gtk-guru-kelas-1",
+      "responsibility": "Pembinaan bakat, kreativitas, dan kegiatan seni budaya peserta didik di lingkungan sekolah.",
+      "additionalResponsibilities": [
+        "Kesenian"
+      ]
+    },
+    {
+      "id": "keagamaan",
+      "roleTitle": "Koordinator Bidang Keagamaan",
+      "category": "Pembinaan Karakter",
+      "reportsTo": "kepala-sekolah",
+      "memberId": "gtk-guru-pabp",
+      "responsibility": "Perencanaan dan pendampingan kegiatan keagamaan, pembiasaan akhlak mulia, dan peringatan hari besar keagamaan.",
+      "additionalResponsibilities": [
+        "Keagamaan"
+      ]
+    },
+    {
+      "id": "tenaga-kependidikan",
+      "roleTitle": "Tenaga Administrasi & Operator Sekolah",
+      "category": "Tenaga Kependidikan",
+      "reportsTo": "kepala-sekolah",
+      "memberId": "gtk-operator-tendik",
+      "responsibility": "Pengelolaan administrasi persuratan, data pokok pendidikan (DAPODIK), dan dukungan layanan digital sekolah.",
+      "additionalResponsibilities": [
+        "Operator DAPODIK & Persuratan"
+      ]
+    }
+  ],
+  "teachingMemberIds": [
+    "gtk-guru-kelas-1",
+    "gtk-guru-kelas-2",
+    "gtk-guru-kelas-3",
+    "gtk-guru-kelas-4",
+    "gtk-guru-kelas-5",
+    "gtk-guru-kelas-6",
+    "gtk-guru-pabp",
+    "gtk-guru-pjok"
+  ]
+}

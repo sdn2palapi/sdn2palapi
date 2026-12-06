@@ -2,6 +2,7 @@
 
 import {
   ChevronDown,
+  ExternalLink,
   Menu,
   Phone,
   Search,
@@ -322,30 +323,55 @@ export function NavigationClient({
                           >
                             <ul className="ml-2 space-y-1 border-l-2 border-primary/25 pl-3">
                               {item.children?.map((child) => {
-                                const childActive = pathname === child.href;
+                                const childActive =
+                                  !child.external && pathname === child.href;
+                                const itemClass = `block rounded-xl px-3 py-2.5 transition-colors ${
+                                  childActive
+                                    ? "bg-accent/70 font-semibold text-primary"
+                                    : "text-foreground hover:bg-surface-muted"
+                                }`;
                                 return (
                                   <li key={child.href}>
-                                    <Link
-                                      href={child.href}
-                                      aria-current={
-                                        childActive ? "page" : undefined
-                                      }
-                                      onClick={() => closeMobileDrawer(false)}
-                                      className={`block rounded-xl px-3 py-2.5 transition-colors ${
-                                        childActive
-                                          ? "bg-accent/70 font-semibold text-primary"
-                                          : "text-foreground hover:bg-surface-muted"
-                                      }`}
-                                    >
-                                      <span className="block text-sm font-medium">
-                                        {child.label}
-                                      </span>
-                                      {child.description && (
-                                        <span className="mt-0.5 hidden text-xs text-muted-foreground sm:block">
-                                          {child.description}
+                                    {child.external ? (
+                                      <a
+                                        href={child.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onClick={() => closeMobileDrawer(false)}
+                                        className={itemClass}
+                                      >
+                                        <span className="flex items-center justify-between gap-2 text-sm font-medium">
+                                          <span>{child.label}</span>
+                                          <ExternalLink
+                                            className="h-3.5 w-3.5 shrink-0 text-muted-foreground"
+                                            aria-hidden="true"
+                                          />
                                         </span>
-                                      )}
-                                    </Link>
+                                        {child.description && (
+                                          <span className="mt-0.5 hidden text-xs text-muted-foreground sm:block">
+                                            {child.description}
+                                          </span>
+                                        )}
+                                      </a>
+                                    ) : (
+                                      <Link
+                                        href={child.href}
+                                        aria-current={
+                                          childActive ? "page" : undefined
+                                        }
+                                        onClick={() => closeMobileDrawer(false)}
+                                        className={itemClass}
+                                      >
+                                        <span className="block text-sm font-medium">
+                                          {child.label}
+                                        </span>
+                                        {child.description && (
+                                          <span className="mt-0.5 hidden text-xs text-muted-foreground sm:block">
+                                            {child.description}
+                                          </span>
+                                        )}
+                                      </Link>
+                                    )}
                                   </li>
                                 );
                               })}
@@ -461,28 +487,53 @@ export function NavigationClient({
                     <div className="rounded-2xl border border-border bg-surface p-2 shadow-[var(--shadow-hover)]">
                       <ul className="space-y-1">
                         {item.children?.map((child) => {
-                          const childActive = pathname === child.href;
+                          const childActive =
+                            !child.external && pathname === child.href;
+                          const itemClass = `block rounded-xl px-3.5 py-2.5 whitespace-normal transition-colors ${
+                            childActive
+                              ? "bg-accent/70 text-primary"
+                              : "hover:bg-surface-muted"
+                          }`;
                           return (
                             <li key={child.href}>
-                              <Link
-                                href={child.href}
-                                aria-current={childActive ? "page" : undefined}
-                                onClick={() => setOpenDesktopIndex(null)}
-                                className={`block rounded-xl px-3.5 py-2.5 whitespace-normal transition-colors ${
-                                  childActive
-                                    ? "bg-accent/70 text-primary"
-                                    : "hover:bg-surface-muted"
-                                }`}
-                              >
-                                <span className="block text-sm font-semibold text-foreground">
-                                  {child.label}
-                                </span>
-                                {child.description && (
-                                  <span className="mt-0.5 block text-xs text-muted-foreground">
-                                    {child.description}
+                              {child.external ? (
+                                <a
+                                  href={child.href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={() => setOpenDesktopIndex(null)}
+                                  className={itemClass}
+                                >
+                                  <span className="flex items-center justify-between gap-2 text-sm font-semibold text-foreground">
+                                    <span>{child.label}</span>
+                                    <ExternalLink
+                                      className="h-3.5 w-3.5 shrink-0 text-muted-foreground"
+                                      aria-hidden="true"
+                                    />
                                   </span>
-                                )}
-                              </Link>
+                                  {child.description && (
+                                    <span className="mt-0.5 block text-xs text-muted-foreground">
+                                      {child.description}
+                                    </span>
+                                  )}
+                                </a>
+                              ) : (
+                                <Link
+                                  href={child.href}
+                                  aria-current={childActive ? "page" : undefined}
+                                  onClick={() => setOpenDesktopIndex(null)}
+                                  className={itemClass}
+                                >
+                                  <span className="block text-sm font-semibold text-foreground">
+                                    {child.label}
+                                  </span>
+                                  {child.description && (
+                                    <span className="mt-0.5 block text-xs text-muted-foreground">
+                                      {child.description}
+                                    </span>
+                                  )}
+                                </Link>
+                              )}
                             </li>
                           );
                         })}

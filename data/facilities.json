@@ -1,0 +1,69 @@
+{
+  "hero": {
+    "badge": "Sarana & Prasarana",
+    "title": "Ruang Belajar, Ruang Bertumbuh",
+    "tagline": "Learning Spaces for a Better Future.",
+    "paragraphs": [
+      "SD Negeri 2 Palapi menyediakan berbagai sarana dan prasarana untuk mendukung penyelenggaraan pendidikan serta menciptakan lingkungan belajar yang nyaman dan bermakna bagi peserta didik.",
+      "Mulai dari ruang kelas, perpustakaan, ruang UKS, hingga fasilitas olahraga dan sanitasi, setiap fasilitas memiliki peran dalam mendukung kegiatan pembelajaran dan pengembangan potensi peserta didik.",
+      "Kami berkomitmen untuk terus merawat, mengembangkan, dan mengoptimalkan fasilitas sekolah demi mendukung kualitas layanan pendidikan yang lebih baik."
+    ]
+  },
+  "facilities": [
+    {
+      "id": "ruang-kelas",
+      "name": "Ruang Kelas",
+      "category": "Pembelajaran Utama",
+      "icon": "book-open",
+      "quantity": null,
+      "unitLabel": "Ruang",
+      "availabilityLabel": "Tersedia",
+      "description": "Ruang belajar utama peserta didik untuk kegiatan pembelajaran harian yang kondusif, aman, dan nyaman.",
+      "images": []
+    },
+    {
+      "id": "perpustakaan",
+      "name": "Perpustakaan Sekolah",
+      "category": "Literasi",
+      "icon": "library",
+      "quantity": null,
+      "unitLabel": "Ruang",
+      "availabilityLabel": "Tersedia",
+      "description": "Sarana penunjang literasi yang menyediakan koleksi buku bacaan anak dan referensi pembelajaran bagi peserta didik dan pendidik.",
+      "images": []
+    },
+    {
+      "id": "ruang-uks",
+      "name": "Ruang UKS",
+      "category": "Kesehatan Sekolah",
+      "icon": "heart-pulse",
+      "quantity": null,
+      "unitLabel": "Ruang",
+      "availabilityLabel": "Tersedia",
+      "description": "Ruang Usaha Kesehatan Sekolah untuk layanan pertolongan pertama, pemantauan kesehatan, dan pembiasaan hidup sehat warga sekolah.",
+      "images": []
+    },
+    {
+      "id": "fasilitas-olahraga",
+      "name": "Fasilitas Olahraga & Lapangan",
+      "category": "Pengembangan Potensi",
+      "icon": "trophy",
+      "quantity": null,
+      "unitLabel": "Area",
+      "availabilityLabel": "Tersedia",
+      "description": "Area terbuka dan perlengkapan penunjang untuk pembelajaran PJOK, upacara bendera, senam Pagi Ceria, serta aktivitas kebugaran peserta didik.",
+      "images": []
+    },
+    {
+      "id": "fasilitas-sanitasi",
+      "name": "Fasilitas Sanitasi",
+      "category": "Kebersihan & PHBS",
+      "icon": "droplets",
+      "quantity": null,
+      "unitLabel": "Unit",
+      "availabilityLabel": "Tersedia",
+      "description": "Sarana air bersih, kamar mandi/WC, dan tempat cuci tangan guna mendukung Perilaku Hidup Bersih dan Sehat (PHBS) di sekolah.",
+      "images": []
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "hero": {
+    "badge": "Ekosistem Digital Sekolah",
+    "title": "Transformasi Digital untuk Pendidikan",
+    "tagline": "Connecting Education with Technology.",
+    "motto": "Digital Innovation for Better Education.",
+    "paragraphs": [
+      "SD Negeri 2 Palapi berkomitmen untuk terus beradaptasi dengan perkembangan teknologi melalui pengembangan ekosistem layanan digital sekolah.",
+      "Kami menghadirkan berbagai layanan berbasis teknologi untuk mendukung administrasi, keterbukaan informasi, kreativitas, inovasi pendidikan, serta kemudahan akses layanan bagi warga sekolah dan masyarakat.",
+      "Melalui BATAMU, Portal Inspirasi Digital (PID), dan SIBUJUR, kami berupaya mewujudkan pelayanan pendidikan yang lebih praktis, terintegrasi, dan adaptif terhadap perkembangan zaman.",
+      "Teknologi bukan sekadar alat, tetapi bagian dari perjalanan kami menuju pendidikan yang lebih baik."
+    ]
+  },
+  "schoolServices": [
+    {
+      "id": "batamu",
+      "code": "BATAMU",
+      "title": "Buku Tamu Digital",
+      "category": "Pelayanan Tamu",
+      "icon": "book-user",
+      "logoUrl": "/logos/batamu.png",
+      "href": "https://batamu.sdn2palapi.sch.id/",
+      "external": true,
+      "availability": "Tersedia Online",
+      "operationalStatus": "Terverifikasi Aktif",
+      "description": "Layanan pencatatan kunjungan tamu, orang tua/wali murid, dan mitra sekolah secara digital, cepat, dan tertib."
+    },
+    {
+      "id": "pid",
+      "code": "PID",
+      "title": "Portal Inspirasi Digital",
+      "category": "Inovasi & Literasi",
+      "icon": "sparkles",
+      "logoUrl": "/logos/pid.png",
+      "href": "https://pid.sdn2palapi.sch.id/",
+      "external": true,
+      "availability": "Tersedia Online",
+      "operationalStatus": "Terverifikasi Aktif",
+      "description": "Ruang berbagi praktik baik, media inspirasi pembelajaran, dan kreativitas digital bagi pendidik serta warga sekolah."
+    },
+    {
+      "id": "sibujur",
+      "code": "SIBUJUR",
+      "title": "Sistem Bukti & Jejak Surat",
+      "category": "Administrasi Persuratan",
+      "icon": "file-check",
+      "logoUrl": "/logos/sibujur.png",
+      "href": "https://sibujur.sdn2palapi.sch.id/",
+      "external": true,
+      "availability": "Tersedia Online",
+      "operationalStatus": "Terverifikasi Aktif",
+      "description": "Sistem pengarsipan, verifikasi bukti, dan pelacakan jejak persuratan sekolah secara transparan dan terdokumentasi."
+    }
+  ],
+  "partnerServices": [
+    {
+      "id": "spmb",
+      "code": "SPMB",
+      "title": "Informasi Penerimaan Murid Baru",
+      "category": "Layanan Calon Orang Tua",
+      "icon": "megaphone",
+      "href": "/pengumuman",
+      "external": false,
+      "availability": "Tersedia",
+      "operationalStatus": "Portal Informasi Sekolah",
+      "description": "Informasi jadwal, persyaratan pendaftaran, dan pengumuman resmi penerimaan peserta didik baru SD Negeri 2 Palapi."
+    },
+    {
+      "id": "rumah-pendidikan",
+      "code": "KEMENDIKDASMEN",
+      "title": "Rumah Pendidikan Kemendikdasmen",
+      "category": "Sumber Belajar Nasional",
+      "icon": "laptop",
+      "href": "https://rumah.pendidikan.go.id/",
+      "external": true,
+      "availability": "Tersedia Online",
+      "operationalStatus": "Portal Nasional Resmi",
+      "description": "Akses portal resmi sumber belajar dan layanan pendidikan digital nasional dari Kemendikdasmen."
+    },
+    {
+      "id": "sibi",
+      "code": "SIBI",
+      "title": "Sistem Informasi Perbukuan (SIBI)",
+      "category": "Perpustakaan Digital",
+      "icon": "book-open",
+      "href": "https://buku.kemendikdasmen.go.id/",
+      "external": true,
+      "availability": "Tersedia Online",
+      "operationalStatus": "Portal Nasional Resmi",
+      "description": "Koleksi buku bacaan literasi dan buku pelajaran resmi yang dapat diunduh gratis oleh murid, orang tua, dan guru."
+    },
+    {
+      "id": "kontak-layanan",
+      "code": "KONTAK",
+      "title": "Layanan Informasi & Kontak Sekolah",
+      "category": "Administrasi Tatap Muka",
+      "icon": "mail",
+      "href": "/kontak",
+      "external": false,
+      "availability": "Tersedia",
+      "operationalStatus": "Kanal Resmi Sekolah",
+      "description": "Panduan menghubungi pihak sekolah untuk keperluan surat keterangan atau layanan administrasi secara tatap muka."
+    }
+  ]
+}

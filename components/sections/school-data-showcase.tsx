@@ -1,5 +1,6 @@
 import {
   BadgeCheck,
+  ExternalLink,
   GraduationCap,
   Hash,
   MapPin,
@@ -10,7 +11,11 @@ import {
 import type { ComponentType } from "react";
 import { InteractiveGlow } from "@/components/motion/interactive-glow.tsx";
 import { Reveal } from "@/components/motion/reveal.tsx";
-import { SCHOOL_LEADERSHIP_STATS, VERIFIED_SCHOOL_FACTS } from "@/data/school.ts";
+import {
+  SCHOOL_LEADERSHIP_STATS,
+  SCHOOL_PROFILE,
+  VERIFIED_SCHOOL_FACTS,
+} from "@/data/school.ts";
 
 type IconType = ComponentType<{
   className?: string;
@@ -59,6 +64,19 @@ export function SchoolDataShowcase() {
                   <dd className="mt-0.5 text-xs leading-snug text-muted-foreground">
                     {fact.note}
                   </dd>
+                  {fact.label === "Akreditasi" && (
+                    <dd className="mt-1.5">
+                      <a
+                        href={SCHOOL_PROFILE.accreditationCertificateUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:underline"
+                      >
+                        <span>Lihat SK Akreditasi</span>
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                    </dd>
+                  )}
                 </div>
               );
             })}

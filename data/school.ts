@@ -5,7 +5,10 @@ export const SCHOOL_PROFILE = {
   npsn: "30302932",
   level: "Sekolah Dasar (SD)",
   ownershipStatus: "Negeri — Pemerintah Daerah",
-  accreditationPublicRef: "B (Referensi publik Kemendikdasmen — menunggu verifikasi sertifikat terbaru)",
+  accreditationPublicRef:
+    "Terakreditasi B — Keputusan Ketua BSANP No. 031/BSANP/K/SK/2026 (Berlaku s.d. 31 Desember 2031)",
+  accreditationCertificateUrl:
+    "https://drive.google.com/file/d/1HLolbNsJMiNMbpsw_tFDxAsO4n1WAExq/view?usp=sharing",
   shortLocation: "Muara Uya, Kabupaten Tabalong",
   village: "Desa Palapi",
   district: "Kecamatan Muara Uya",
@@ -47,8 +50,8 @@ export const VERIFIED_SCHOOL_FACTS: VerifiedSchoolFact[] = [
   {
     label: "Akreditasi",
     value: "Terakreditasi B",
-    note: "Badan Akreditasi Nasional (BAN-PDM)",
-    verifiedSource: "Data pokok pendidikan",
+    note: "SK BSANP No. 031/BSANP/K/SK/2026 (s.d. 2031)",
+    verifiedSource: "Sertifikat BSANP 2026",
   },
 ];
 
