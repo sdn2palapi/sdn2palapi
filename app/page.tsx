@@ -7,7 +7,6 @@ import {
   CalendarDays,
   Compass,
   FileText,
-  Images,
   MapPin,
   Sparkles,
 } from "lucide-react";
@@ -25,6 +24,7 @@ import { MotionSpotlight } from "@/components/motion/motion-spotlight.tsx";
 import { ParallaxDecor } from "@/components/motion/parallax-decor.tsx";
 import { Reveal } from "@/components/motion/reveal.tsx";
 import { TiltCardDecor } from "@/components/motion/tilt-card-decor.tsx";
+import { BentoPhotoGallery } from "@/components/sections/bento-photo-gallery.tsx";
 import {
   EditorialNewsGrid,
   EditorialNewsGridSkeleton,
@@ -37,6 +37,7 @@ import { ButtonLink } from "@/components/ui/button.tsx";
 import { Card } from "@/components/ui/card.tsx";
 import { Container } from "@/components/ui/container.tsx";
 import { EmptyState, ErrorState } from "@/components/ui/feedback-state.tsx";
+import { buildBentoGalleryAlbums } from "@/data/gallery-albums.ts";
 import { formatDateWita } from "@/data/mock-posts.ts";
 import {
   PRINCIPAL_WELCOME,
@@ -62,12 +63,13 @@ const getCachedTopViews = unstable_cache(
 export default async function HomePage() {
   const { NEXT_PUBLIC_SITE_URL } = parsePublicEnv();
   const schoolJsonLd = buildSchoolJsonLd(NEXT_PUBLIC_SITE_URL);
-  const [announcementRes, latestRes, prestasiRes, agendaRes, topViews] =
+  const [announcementRes, latestRes, prestasiRes, agendaRes, galeriRes, topViews] =
     await Promise.all([
       queryPostsByCategory("pengumuman", { pageSize: 1 }),
       queryPublicPosts({ pageSize: 12 }),
       queryPostsByCategory("prestasi", { pageSize: 2 }),
       queryPostsByCategory("agenda", { pageSize: 2 }),
+      queryPostsByCategory("galeri-foto", { pageSize: 12 }),
       getCachedTopViews(),
     ]);
 
@@ -82,6 +84,13 @@ export default async function HomePage() {
     latestRes.dataSource === "development-fixture";
 
   const latestPosts = latestRes.status === "ok" ? latestRes.page.items : [];
+  const galeriPosts = galeriRes.status === "ok" ? galeriRes.page.items : [];
+  const prestasiPosts = prestasiRes.status === "ok" ? prestasiRes.page.items : [];
+  const bentoAlbums = buildBentoGalleryAlbums([
+    ...galeriPosts,
+    ...latestPosts,
+    ...prestasiPosts,
+  ]);
   const trendingPosts = selectTrendingPosts(latestPosts, 6, viewCounts);
 
   const heroSearchItems: HeroSearchItem[] = latestPosts.map((post) => ({
@@ -773,7 +782,7 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* 08. GALERI KEGIATAN PREVIEW */}
+      {/* 08. GALERI KEGIATAN PREVIEW (INTERACTIVE BENTO PHOTO GALLERY) */}
       <section
         id="seksi-galeri"
         aria-labelledby="gallery-heading"
@@ -788,40 +797,20 @@ export default async function HomePage() {
                   id="gallery-heading"
                   className="mt-2.5 text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.2] font-bold text-foreground"
                 >
-                  Galeri Kegiatan
+                  Potret Kegiatan Sekolah
                 </h2>
+                <p className="mt-1.5 text-sm text-muted-foreground sm:text-base">
+                  Setiap momen, sebuah cerita.
+                </p>
               </div>
               <ButtonLink href="/galeri" variant="secondary">
-                <span>Buka Galeri</span>
+                <span>Jelajahi Galeri</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </ButtonLink>
             </div>
           </Reveal>
 
-          <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              "Upacara & Pembiasaan Pagi",
-              "Kegiatan Belajar di Kelas",
-              "Peringatan Hari Besar & Karakter",
-            ].map((caption, idx) => (
-              <Reveal key={caption} staggerIndex={idx}>
-                <Link
-                  href="/galeri/foto"
-                  className="group flex aspect-[4/3] flex-col items-center justify-center rounded-[20px] border border-dashed border-border bg-surface p-6 text-center shadow-[var(--shadow-soft)] transition-all duration-200 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[var(--shadow-hover)]"
-                >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-muted text-primary transition-transform duration-300 group-hover:scale-[1.035]">
-                    <Images className="h-6 w-6" aria-hidden="true" />
-                  </div>
-                  <p className="mt-3 font-heading text-base font-bold text-foreground group-hover:text-primary">
-                    {caption}
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Lihat dokumentasi di Galeri Foto →
-                  </p>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
+          <BentoPhotoGallery albums={bentoAlbums} />
         </Container>
       </section>
     </div>

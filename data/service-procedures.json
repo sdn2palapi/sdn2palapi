@@ -1,0 +1,254 @@
+[
+  {
+    "serviceId": "SP-01",
+    "serviceName": "Penerimaan Murid Baru (SPMB)",
+    "status": "draft",
+    "palapiFocus": ["Adil", "Lugas"],
+    "steps": [
+      { "step": 1, "actor": "Panitia", "action": "Publikasikan juknis, jadwal, daya tampung, dan kanal resmi yang telah disahkan" },
+      { "step": 2, "actor": "Pemohon", "action": "Daftar melalui kanal yang ditetapkan" },
+      { "step": 3, "actor": "Panitia", "action": "Periksa berkas dan beri kesempatan perbaikan sesuai juknis" },
+      { "step": 4, "actor": "Panitia", "action": "Lakukan seleksi menurut aturan dan dokumentasikan hasil" },
+      { "step": 5, "actor": "Pejabat berwenang", "action": "Tetapkan hasil sesuai kewenangan" },
+      { "step": 6, "actor": "Panitia", "action": "Umumkan hasil dengan data minimum dan informasikan daftar ulang atau rujukan" }
+    ],
+    "exceptionNote": "Jika berkas belum memenuhi juknis, jelaskan kekurangan dan opsi perbaikan atau mekanisme keberatan.",
+    "safetyNote": "Jangan menampilkan NIK, nomor KK, alamat lengkap, atau data sensitif calon murid secara publik."
+  },
+  {
+    "serviceId": "SP-02",
+    "serviceName": "Surat Keterangan Aktif Sekolah",
+    "status": "draft",
+    "palapiFocus": ["Profesional", "Akuntabel"],
+    "steps": [
+      { "step": 1, "actor": "Pemohon", "action": "Sampaikan permohonan dan tujuan pembuatan surat" },
+      { "step": 2, "actor": "Administrasi", "action": "Catat dan cocokkan data murid aktif pada sumber sah" },
+      { "step": 3, "actor": "Administrasi", "action": "Susun surat berdasarkan format resmi" },
+      { "step": 4, "actor": "Pemeriksa", "action": "Periksa isi, nomor, dan identitas" },
+      { "step": 5, "actor": "Pejabat berwenang", "action": "Sahkan surat" },
+      { "step": 6, "actor": "Administrasi", "action": "Serahkan secara aman dan catat penerimaan" }
+    ],
+    "exceptionNote": "Jika data belum cocok atau murid tidak berstatus aktif, jelaskan perbaikan atau dokumen lain yang sesuai.",
+    "safetyNote": "Akses data murid dibatasi; jangan mengunggah surat personal ke situs publik."
+  },
+  {
+    "serviceId": "SP-03",
+    "serviceName": "Mutasi Murid Masuk",
+    "status": "draft",
+    "palapiFocus": ["Adil", "Profesional"],
+    "steps": [
+      { "step": 1, "actor": "Wali", "action": "Ajukan permohonan mutasi masuk" },
+      { "step": 2, "actor": "Kesiswaan", "action": "Periksa dokumen dan status murid" },
+      { "step": 3, "actor": "Kesiswaan", "action": "Periksa daya tampung dan ketentuan penerimaan" },
+      { "step": 4, "actor": "Pejabat berwenang", "action": "Putuskan permohonan" },
+      { "step": 5, "actor": "Operator", "action": "Jika diterima, perbarui data melalui mekanisme resmi" },
+      { "step": 6, "actor": "Kesiswaan", "action": "Sampaikan hasil dan informasi kelas atau rujukan" }
+    ],
+    "exceptionNote": "Berikan alasan yang jelas dan rujukan jika daya tampung atau syarat aturan belum terpenuhi.",
+    "safetyNote": "Jaga kerahasiaan data murid dan cegah pencatatan ganda."
+  },
+  {
+    "serviceId": "SP-04",
+    "serviceName": "Mutasi Murid Keluar",
+    "status": "draft",
+    "palapiFocus": ["Peduli", "Lugas"],
+    "steps": [
+      { "step": 1, "actor": "Wali", "action": "Ajukan permohonan dan tujuan mutasi keluar" },
+      { "step": 2, "actor": "Kesiswaan", "action": "Verifikasi identitas, hak wali, dan berkas" },
+      { "step": 3, "actor": "Administrasi", "action": "Susun dokumen mutasi" },
+      { "step": 4, "actor": "Pejabat berwenang", "action": "Periksa dan sahkan dokumen" },
+      { "step": 5, "actor": "Operator", "action": "Perbarui data sesuai mekanisme resmi" },
+      { "step": 6, "actor": "Kesiswaan", "action": "Serahkan dokumen dan jelaskan tindak lanjut" }
+    ],
+    "exceptionNote": "Jika ada sengketa hak wali, lakukan eskalasi sesuai aturan; jangan menahan dokumen tanpa dasar sah.",
+    "safetyNote": "Jangan menyerahkan dokumen mutasi kepada pihak yang tidak berhak."
+  },
+  {
+    "serviceId": "SP-05",
+    "serviceName": "Legalisasi Ijazah",
+    "status": "draft",
+    "palapiFocus": ["Profesional", "Akuntabel"],
+    "steps": [
+      { "step": 1, "actor": "Pemohon", "action": "Ajukan permohonan dengan dokumen asli/verifikasi dan salinan" },
+      { "step": 2, "actor": "Administrasi", "action": "Periksa keaslian dokumen dan kewenangan sekolah" },
+      { "step": 3, "actor": "Pejabat berwenang", "action": "Sahkan salinan apabila sekolah berwenang" },
+      { "step": 4, "actor": "Administrasi", "action": "Serahkan salinan terlegalisasi atau berikan rujukan resmi" }
+    ],
+    "exceptionNote": "Apabila bukan kewenangan sekolah, jelaskan alasan dan berikan rujukan instansi yang berwenang.",
+    "safetyNote": "Pastikan dokumen asli dikembalikan langsung dengan aman kepada pemohon."
+  },
+  {
+    "serviceId": "SP-06",
+    "serviceName": "Surat Keterangan Lulus",
+    "status": "draft",
+    "palapiFocus": ["Akuntabel", "Lugas"],
+    "steps": [
+      { "step": 1, "actor": "Administrasi", "action": "Verifikasi status kelulusan murid pada arsip resmi" },
+      { "step": 2, "actor": "Administrasi", "action": "Susun surat keterangan lulus sesuai format ketentuan" },
+      { "step": 3, "actor": "Pejabat berwenang", "action": "Periksa dan sahkan surat" },
+      { "step": 4, "actor": "Administrasi", "action": "Serahkan kepada pemohon yang berhak" }
+    ],
+    "exceptionNote": "Jika terdapat perbedaan ejaan nama/data, lakukan verifikasi arsip induk sebelum pencetakan.",
+    "safetyNote": "Batasi akses arsip nilai dan pastikan penerima adalah murid/wali yang sah."
+  },
+  {
+    "serviceId": "SP-07",
+    "serviceName": "Surat Keterangan Pengganti Ijazah",
+    "status": "draft",
+    "palapiFocus": ["Profesional", "Peduli"],
+    "steps": [
+      { "step": 1, "actor": "Pemohon", "action": "Ajukan permohonan dengan dokumen pendukung sesuai peraturan" },
+      { "step": 2, "actor": "Administrasi", "action": "Telusuri arsip kelulusan dan verifikasi kewenangan penerbitan" },
+      { "step": 3, "actor": "Pejabat berwenang", "action": "Terbitkan surat pengganti atau berikan rujukan resmi ke Dinas Pendidikan" }
+    ],
+    "exceptionNote": "Jika arsip belum lengkap atau kewenangan berada pada Dinas, sampaikan rujukan tertulis.",
+    "safetyNote": "Verifikasi identitas pemohon secara ketat sebelum menerbitkan keterangan pengganti."
+  },
+  {
+    "serviceId": "SP-08",
+    "serviceName": "Permohonan Informasi Sekolah",
+    "status": "draft",
+    "palapiFocus": ["Lugas", "Akuntabel"],
+    "steps": [
+      { "step": 1, "actor": "Pemohon", "action": "Sampaikan rincian informasi yang dimohonkan" },
+      { "step": 2, "actor": "Petugas Informasi", "action": "Catat dan periksa klasifikasi keterbukaan informasi" },
+      { "step": 3, "actor": "Petugas Informasi", "action": "Berikan jawaban resmi atau rujukan mekanisme PPID" }
+    ],
+    "exceptionNote": "Informasi yang memuat data pribadi murid/pegawai dikecualikan dari publikasi terbuka.",
+    "safetyNote": "Saring seluruh data sensitif sebelum menyampaikan informasi publik."
+  },
+  {
+    "serviceId": "SP-09",
+    "serviceName": "Konsultasi Orang Tua",
+    "status": "draft",
+    "palapiFocus": ["Peduli", "Profesional"],
+    "steps": [
+      { "step": 1, "actor": "Orang Tua/Wali", "action": "Sampaikan kebutuhan dan topik konsultasi" },
+      { "step": 2, "actor": "Guru/Petugas", "action": "Jadwalkan waktu konsultasi yang disepakati" },
+      { "step": 3, "actor": "Guru/Petugas", "action": "Laksanakan konsultasi secara privat dan konstruktif" },
+      { "step": 4, "actor": "Guru/Petugas", "action": "Catat poin tindak lanjut pendampingan murid" }
+    ],
+    "exceptionNote": "Jika topik memerlukan kehadiran kepala sekolah atau pihak lain, lakukan penjadwalan lanjutan.",
+    "safetyNote": "Jaga kerahasiaan kondisi pribadi dan perkembangan anak."
+  },
+  {
+    "serviceId": "SP-10",
+    "serviceName": "Pengaduan Masyarakat",
+    "status": "draft",
+    "palapiFocus": ["Peduli", "Akuntabel"],
+    "steps": [
+      { "step": 1, "actor": "Pelapor", "action": "Sampaikan laporan melalui kanal resmi tanpa syarat NIK/NISN" },
+      { "step": 2, "actor": "Pengelola Pengaduan", "action": "Catat laporan dan lakukan triase prioritas (P0–P3)" },
+      { "step": 3, "actor": "Pengelola Pengaduan", "action": "Verifikasi fakta dan hindari konflik kepentingan" },
+      { "step": 4, "actor": "Pejabat Berwenang", "action": "Laksanakan koreksi pelayanan atau rujukan eksternal" },
+      { "step": 5, "actor": "Pengelola Pengaduan", "action": "Sampaikan hasil tindak lanjut secara aman" }
+    ],
+    "exceptionNote": "Pengaduan keselamatan anak (P0) ditangani segera tanpa menunggu antrean tiket.",
+    "safetyNote": "Lindungi identitas pelapor dan anak; jangan memaksa pelapor berdamai atau mencabut laporan."
+  },
+  {
+    "serviceId": "SP-11",
+    "serviceName": "Kunjungan Tamu",
+    "status": "draft",
+    "palapiFocus": ["Inovatif", "Adil"],
+    "steps": [
+      { "step": 1, "actor": "Tamu", "action": "Catat identitas minimum dan tujuan melalui BATAMU atau buku tamu" },
+      { "step": 2, "actor": "Petugas", "action": "Konfirmasi tujuan kunjungan dan kesiapan pihak yang dituju" },
+      { "step": 3, "actor": "Petugas", "action": "Arahkan tamu menuju ruang layanan atau pejabat terkait" }
+    ],
+    "exceptionNote": "Tamu yang tidak membawa gawai dibantu mencatat pada buku tamu fisik sekolah.",
+    "safetyNote": "Pastikan kunjungan tamu tidak mengganggu keamanan maupun proses belajar murid."
+  },
+  {
+    "serviceId": "SP-12",
+    "serviceName": "Verifikasi Keaslian Surat",
+    "status": "draft",
+    "palapiFocus": ["Inovatif", "Akuntabel"],
+    "steps": [
+      { "step": 1, "actor": "Pemohon", "action": "Akses portal SIBUJUR atau hubungi pengelola surat sekolah" },
+      { "step": 2, "actor": "Pemohon/Petugas", "action": "Masukkan kode verifikasi atau informasi surat" },
+      { "step": 3, "actor": "Sistem/Petugas", "action": "Tampilkan hasil verifikasi atau lakukan pencocokan arsip manual" }
+    ],
+    "exceptionNote": "Apabila sistem daring tidak dapat diakses, petugas melakukan pemeriksaan arsip manual di kantor.",
+    "safetyNote": "Verifikasi hanya menampilkan keabsahan metadata surat, bukan isi dokumen personal."
+  },
+  {
+    "serviceId": "SP-13",
+    "serviceName": "Informasi PIP",
+    "status": "draft",
+    "palapiFocus": ["Adil", "Lugas"],
+    "steps": [
+      { "step": 1, "actor": "Wali Murid", "action": "Ajukan permintaan informasi status atau prosedur PIP" },
+      { "step": 2, "actor": "Petugas PIP", "action": "Verifikasi identitas murid dan hak akses pemohon" },
+      { "step": 3, "actor": "Petugas PIP", "action": "Berikan informasi resmi yang tersedia atau rujukan tindak lanjut" }
+    ],
+    "exceptionNote": "Jelaskan bahwa sekolah menyampaikan informasi sesuai data sistem, bukan menjamin penetapan bantuan.",
+    "safetyNote": "Tegaskan layanan informasi bebas pungutan dan lindungi data kepesertaan murid."
+  },
+  {
+    "serviceId": "SP-14",
+    "serviceName": "Pelayanan Perpustakaan",
+    "status": "draft",
+    "palapiFocus": ["Adil", "Peduli"],
+    "steps": [
+      { "step": 1, "actor": "Pengguna", "action": "Kunjungi ruang perpustakaan pada jam layanan" },
+      { "step": 2, "actor": "Pengelola", "action": "Catat peminjaman apabila bahan bacaan dibawa pulang" },
+      { "step": 3, "actor": "Pengguna", "action": "Kembalikan bahan bacaan sesuai batas waktu peminjaman" }
+    ],
+    "exceptionNote": "Jika buku rusak atau hilang, penyelesaian mengacu pada tata tertib perpustakaan secara edukatif.",
+    "safetyNote": "Pastikan ruang baca aman, bersih, dan ramah anak."
+  },
+  {
+    "serviceId": "SP-15",
+    "serviceName": "Pelayanan UKS",
+    "status": "draft",
+    "palapiFocus": ["Peduli", "Profesional"],
+    "steps": [
+      { "step": 1, "actor": "Petugas UKS", "action": "Lakukan penilaian awal keluhan atau kondisi kesehatan murid" },
+      { "step": 2, "actor": "Petugas UKS", "action": "Berikan pertolongan awal sesuai batas kompetensi non-medis" },
+      { "step": 3, "actor": "Petugas UKS", "action": "Hubungi orang tua/wali dan rujuk ke fasilitas kesehatan bila diperlukan" }
+    ],
+    "exceptionNote": "Kondisi darurat medis ditangani segera tanpa menunggu kelengkapan administrasi apa pun.",
+    "safetyNote": "UKS tidak menggantikan layanan dokter/tenaga medis profesional."
+  },
+  {
+    "serviceId": "SP-16",
+    "serviceName": "Pelayanan Pembelajaran",
+    "status": "draft",
+    "palapiFocus": ["Profesional", "Inovatif"],
+    "steps": [
+      { "step": 1, "actor": "Guru", "action": "Laksanakan kegiatan pembelajaran sesuai kurikulum dan jadwal" },
+      { "step": 2, "actor": "Guru", "action": "Laksanakan asesmen untuk memantau capaian belajar murid" },
+      { "step": 3, "actor": "Guru", "action": "Berikan umpan balik yang membangun kepada murid" }
+    ],
+    "exceptionNote": "Murid yang membutuhkan pendampingan tambahan diberikan penyesuaian metode belajar.",
+    "safetyNote": "Ciptakan lingkungan belajar yang aman, nyaman, dan bebas perundungan."
+  },
+  {
+    "serviceId": "SP-17",
+    "serviceName": "Informasi Hasil Belajar",
+    "status": "draft",
+    "palapiFocus": ["Akuntabel", "Peduli"],
+    "steps": [
+      { "step": 1, "actor": "Wali Kelas", "action": "Verifikasi identitas dan hak akses orang tua/wali" },
+      { "step": 2, "actor": "Wali Kelas", "action": "Sampaikan laporan hasil belajar secara privat" },
+      { "step": 3, "actor": "Wali Kelas", "action": "Berikan ruang konsultasi perkembangan belajar anak" }
+    ],
+    "exceptionNote": "Apabila wali murid berhalangan hadir pada jadwal pembagian rapor, atur jadwal pengganti.",
+    "safetyNote": "Dilarang memublikasikan nilai atau peringkat individual murid secara terbuka."
+  },
+  {
+    "serviceId": "SP-18",
+    "serviceName": "Pelayanan Ekstrakurikuler",
+    "status": "draft",
+    "palapiFocus": ["Adil", "Inovatif"],
+    "steps": [
+      { "step": 1, "actor": "Murid/Wali", "action": "Daftarkan minat kegiatan ekstrakurikuler sesuai ketentuan" },
+      { "step": 2, "actor": "Pembina", "action": "Kelompokkan peserta dan sampaikan jadwal latihan" },
+      { "step": 3, "actor": "Pembina", "action": "Laksanakan pembinaan kegiatan secara aman dan terarah" },
+      { "step": 4, "actor": "Pembina", "action": "Lakukan evaluasi partisipasi dan perkembangan murid" }
+    ],
+    "exceptionNote": "Kegiatan luar ruangan disesuaikan apabila terjadi cuaca buruk atau kendala keselamatan.",
+    "safetyNote": "Pastikan pengawasan pembina selama kegiatan berlangsung hingga murid kembali aman."
+  }
+]

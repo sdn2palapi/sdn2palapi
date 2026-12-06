@@ -1,0 +1,33 @@
+{
+  "id": "MP-01",
+  "title": "Maklumat Pelayanan SD Negeri 2 Palapi",
+  "status": "draft",
+  "version": "1.0",
+  "statements": [
+    "Dengan ini, kami menyatakan sanggup menyelenggarakan pelayanan publik di SD Negeri 2 Palapi sesuai standar pelayanan yang telah ditetapkan.",
+    "Kami berkomitmen memberikan pelayanan secara profesional, akuntabel, lugas, adil, peduli, dan inovatif tanpa diskriminasi serta tanpa pungutan di luar ketentuan peraturan perundang-undangan.",
+    "Apabila dalam penyelenggaraan pelayanan terdapat ketidaksesuaian dengan standar yang ditetapkan, kami siap menerima pengaduan, melakukan perbaikan sesuai kewenangan, serta mempertanggungjawabkan tindak lanjutnya sesuai ketentuan yang berlaku."
+  ],
+  "signatory": {
+    "name": "Hidayah Emilda, S.Pd.SD, MA.",
+    "position": "Kepala SD Negeri 2 Palapi"
+  },
+  "decreeNumber": null,
+  "approvedAt": null,
+  "effectiveAt": null,
+  "legalBasis": [
+    {
+      "label": "UU Nomor 25 Tahun 2009 tentang Pelayanan Publik",
+      "url": "https://peraturan.bpk.go.id/Details/38748/uu-no-25-tahun-2009"
+    },
+    {
+      "label": "PermenPANRB Nomor 15 Tahun 2014 tentang Pedoman Standar Pelayanan",
+      "url": "https://jdih.menpan.go.id/dokumen-hukum/peraturan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-15-tahun-2014-tentang-411"
+    },
+    {
+      "label": "SE Menteri PANRB Nomor 2 Tahun 2024 tentang Penerapan Standar Pelayanan",
+      "url": "https://jdih.menpan.go.id/dokumen-hukum/surat-edaran-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-2-tahun-2024-tentan-1824"
+    }
+  ],
+  "nonConformanceMechanism": "Setiap ketidaksesuaian pelayanan dicatat, diberitahukan kepada pengguna, dikoreksi sesuai kewenangan oleh petugas atau kepala sekolah, dan dievaluasi secara berkala. Tidak ada sanksi atau kompensasi otomatis di luar ketentuan peraturan perundang-undangan."
+}

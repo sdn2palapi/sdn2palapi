@@ -1,0 +1,80 @@
+{
+  "serviceId": "SP-10",
+  "appName": "SAPAPA",
+  "appFullName": "Sarana Aspirasi dan Pengaduan Palapi",
+  "tagline": "Suara Anda, Langkah Perbaikan Kami.",
+  "sapapaEnabled": false,
+  "status": "draft",
+  "emergencyNotice": "Jika laporan menyangkut bahaya fisik segera, perundungan, kekerasan, atau ancaman keselamatan terhadap anak, jangan menunggu antrean pengaduan daring. Segera hubungi pihak sekolah secara langsung atau layanan darurat/pihak berwenang setempat.",
+  "channels": [
+    {
+      "id": "kantor-sekolah",
+      "name": "Layanan Tatap Muka Kantor Sekolah",
+      "type": "internal",
+      "description": "Penyampaian pengaduan secara langsung atau tertulis di kantor SD Negeri 2 Palapi dengan pendampingan petugas serta pencatatan minimum.",
+      "statusLabel": "Tersedia sesuai jam operasional sekolah",
+      "url": "/kontak",
+      "active": true
+    },
+    {
+      "id": "sapapa-portal",
+      "name": "SAPAPA (Portal Pengaduan Daring Sekolah)",
+      "type": "digital_planned",
+      "description": "Sistem pengaduan dan pelacakan privat sekolah yang sedang dipersiapkan aspek backend, enkripsi, privasi, dan penugasan petugasnya.",
+      "statusLabel": "Dalam Persiapan (Belum Aktif)",
+      "url": null,
+      "active": false
+    },
+    {
+      "id": "sp4n-lapor",
+      "name": "SP4N-LAPOR! (Kanal Pengaduan Nasional)",
+      "type": "external_official",
+      "description": "Layanan Aspirasi dan Pengaduan Online Rakyat yang dikelola secara nasional dan terhubung ke instansi pemerintah berwenang.",
+      "statusLabel": "Kanal Resmi Eksternal",
+      "url": "https://www.lapor.go.id/",
+      "active": true
+    },
+    {
+      "id": "ombudsman-ri",
+      "name": "Ombudsman Republik Indonesia",
+      "type": "external_official",
+      "description": "Lembaga negara pengawas penyelenggaraan pelayanan publik untuk pelaporan dugaan maladministrasi sesuai persyaratan berlaku.",
+      "statusLabel": "Kanal Resmi Eksternal",
+      "url": "https://ombudsman.go.id/pengaduan",
+      "active": true
+    }
+  ],
+  "priorities": [
+    {
+      "code": "P0",
+      "label": "Darurat / Keselamatan",
+      "examples": "Bahaya fisik segera, ancaman terhadap anak, atau kebutuhan medis mendesak.",
+      "action": "Lindungi pihak terdampak dan hubungi bantuan berwenang segera tanpa menunggu proses tiket."
+    },
+    {
+      "code": "P1",
+      "label": "Sensitif / Prioritas Tinggi",
+      "examples": "Dugaan kekerasan, pembalasan terhadap pelapor, kebocoran data anak, atau konflik kepentingan.",
+      "action": "Penanganan akses terbatas, penilaian keselamatan, dan eskalasi dipercepat."
+    },
+    {
+      "code": "P2",
+      "label": "Pengaduan Operasional",
+      "examples": "Ketidaksesuaian prosedur, keterlambatan layanan, atau kesalahan dokumen administratif.",
+      "action": "Verifikasi fakta dan tindakan koreksi sesuai ketentuan standar pelayanan."
+    },
+    {
+      "code": "P3",
+      "label": "Aspirasi / Masukan",
+      "examples": "Saran peningkatan fasilitas, jadwal, atau apresiasi pelayanan.",
+      "action": "Dicatat dan ditelaah sebagai bahan evaluasi perbaikan layanan sekolah."
+    }
+  ],
+  "userRights": [
+    "Menyampaikan keluhan, saran, atau masukan tanpa intimidasi atau pembalasan.",
+    "Memperoleh informasi kejelasan alur serta tindak lanjut sesuai kewenangan.",
+    "Meminta pelindungan kerahasiaan identitas sesuai ketentuan peraturan perundang-undangan.",
+    "Mendapatkan alternatif penyampaian lisan dengan bantuan petugas bila memiliki hambatan akses.",
+    "Menggunakan kanal eksternal resmi seperti SP4N-LAPOR! atau Ombudsman RI."
+  ]
+}

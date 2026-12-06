@@ -1,0 +1,70 @@
+{
+  "appName": "SIKAP",
+  "appFullName": "Sistem Indeks Kepuasan Pelayanan",
+  "sikapEnabled": false,
+  "status": "draft",
+  "methodologyRef": "PermenPANRB Nomor 14 Tahun 2017 tentang Pedoman Penyusunan Survei Kepuasan Masyarakat Unit Penyelenggara Pelayanan Publik",
+  "elements": [
+    {
+      "code": "U1",
+      "name": "Persyaratan",
+      "question": "Bagaimana kesesuaian persyaratan dengan layanan yang Anda terima?",
+      "scaleLabels": ["Tidak sesuai", "Kurang sesuai", "Sesuai", "Sangat sesuai"]
+    },
+    {
+      "code": "U2",
+      "name": "Sistem, mekanisme, dan prosedur",
+      "question": "Seberapa mudah prosedur layanan diikuti?",
+      "scaleLabels": ["Tidak mudah", "Kurang mudah", "Mudah", "Sangat mudah"]
+    },
+    {
+      "code": "U3",
+      "name": "Waktu penyelesaian",
+      "question": "Bagaimana kecepatan penyelesaian layanan?",
+      "scaleLabels": ["Tidak cepat", "Kurang cepat", "Cepat", "Sangat cepat"]
+    },
+    {
+      "code": "U4",
+      "name": "Biaya atau tarif",
+      "question": "Bagaimana kewajaran biaya pelayanan yang Anda alami?",
+      "scaleLabels": ["Sangat mahal", "Cukup mahal", "Murah", "Gratis"]
+    },
+    {
+      "code": "U5",
+      "name": "Produk spesifikasi jenis pelayanan",
+      "question": "Bagaimana kesesuaian hasil layanan dengan ketentuan yang dijelaskan?",
+      "scaleLabels": ["Tidak sesuai", "Kurang sesuai", "Sesuai", "Sangat sesuai"]
+    },
+    {
+      "code": "U6",
+      "name": "Kompetensi pelaksana",
+      "question": "Bagaimana kemampuan petugas dalam memberikan layanan?",
+      "scaleLabels": ["Tidak kompeten", "Kurang kompeten", "Kompeten", "Sangat kompeten"]
+    },
+    {
+      "code": "U7",
+      "name": "Perilaku pelaksana",
+      "question": "Bagaimana kesopanan dan keramahan petugas?",
+      "scaleLabels": ["Tidak sopan/ramah", "Kurang sopan/ramah", "Sopan/ramah", "Sangat sopan/ramah"]
+    },
+    {
+      "code": "U8",
+      "name": "Penanganan pengaduan, saran, dan masukan",
+      "question": "Bagaimana pengelolaan kanal pengaduan dan masukan yang Anda ketahui atau gunakan?",
+      "scaleLabels": ["Tidak ada", "Ada tetapi tidak berfungsi", "Berfungsi kurang baik", "Dikelola dengan baik"]
+    },
+    {
+      "code": "U9",
+      "name": "Sarana dan prasarana",
+      "question": "Bagaimana kualitas sarana pendukung pelayanan?",
+      "scaleLabels": ["Buruk", "Cukup", "Baik", "Sangat baik"]
+    }
+  ],
+  "gradeBands": [
+    { "grade": "D", "label": "Tidak baik", "min": 25.0, "max": 64.99 },
+    { "grade": "C", "label": "Kurang baik", "min": 65.0, "max": 76.6 },
+    { "grade": "B", "label": "Baik", "min": 76.61, "max": 88.3 },
+    { "grade": "A", "label": "Sangat baik", "min": 88.31, "max": 100.0 }
+  ],
+  "publishedResults": null
+}

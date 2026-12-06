@@ -1,14 +1,22 @@
 import { ArrowRight, Camera, Images, Video } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BentoPhotoGallery } from "@/components/sections/bento-photo-gallery.tsx";
 import { EditorialBanner } from "@/components/sections/editorial-banner.tsx";
 import { GalleryLightbox } from "@/components/sections/gallery-lightbox.tsx";
 import { PageHeader } from "@/components/sections/page-header.tsx";
 import { ButtonLink } from "@/components/ui/button.tsx";
 import { Card } from "@/components/ui/card.tsx";
 import { Container } from "@/components/ui/container.tsx";
+import { EmptyState } from "@/components/ui/feedback-state.tsx";
+import { buildBentoGalleryAlbums } from "@/data/gallery-albums.ts";
 import { MOCK_GALLERY_PHOTOS } from "@/data/mock-posts.ts";
-import { SCHOOL_PROFILE } from "@/data/school.ts";
+import { isStrictProductionRelease, SCHOOL_PROFILE } from "@/data/school.ts";
+import {
+  queryPostsByCategory,
+  queryPublicPosts,
+} from "@/lib/blogger/queries.ts";
+import type { GalleryPhotoItem } from "@/types/portal.ts";
 
 export const metadata: Metadata = {
   title: "Galeri Kegiatan",
@@ -16,7 +24,68 @@ export const metadata: Metadata = {
   alternates: { canonical: "/galeri" },
 };
 
-export default function GaleriHubPage() {
+export default async function GaleriHubPage() {
+  const isStrictProd = isStrictProductionRelease();
+  const [galeriOutcome, latestOutcome, prestasiOutcome] = await Promise.all([
+    queryPostsByCategory("galeri-foto", { pageSize: 12 }),
+    queryPublicPosts({ pageSize: 12 }),
+    queryPostsByCategory("prestasi", { pageSize: 4 }),
+  ]);
+
+  const galeriPosts =
+    galeriOutcome.status === "ok" && galeriOutcome.dataSource === "live"
+      ? galeriOutcome.page.items
+      : [];
+  const latestPosts =
+    latestOutcome.status === "ok" && latestOutcome.dataSource === "live"
+      ? latestOutcome.page.items
+      : [];
+  const prestasiPosts =
+    prestasiOutcome.status === "ok" && prestasiOutcome.dataSource === "live"
+      ? prestasiOutcome.page.items
+      : [];
+
+  // Gabungkan artikel Galeri Foto + artikel terbaru yang memiliki foto untuk Sorotan Foto Kegiatan
+  const mergedPhotoPosts = [...galeriPosts];
+  const seenIds = new Set(mergedPhotoPosts.map((p) => p.id));
+  for (const post of latestPosts) {
+    if (!seenIds.has(post.id) && post.thumbnailUrl) {
+      mergedPhotoPosts.push(post);
+      seenIds.add(post.id);
+    }
+  }
+
+  const livePhotoItems: GalleryPhotoItem[] = mergedPhotoPosts
+    .slice(0, 6)
+    .map((post) => ({
+      id: post.id,
+      title: post.title,
+      caption: post.excerpt,
+      dateLabel: new Intl.DateTimeFormat("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "Asia/Makassar",
+      }).format(new Date(post.publishedAt)),
+      categoryLabel: post.primaryCategory.label,
+      thumbnailUrl: post.thumbnailUrl ?? undefined,
+      postHref: `/${post.slug}`,
+      isMockFixture: false,
+    }));
+
+  const photosToDisplay =
+    livePhotoItems.length > 0
+      ? livePhotoItems
+      : isStrictProd
+        ? []
+        : MOCK_GALLERY_PHOTOS.slice(0, 6);
+
+  const bentoAlbums = buildBentoGalleryAlbums([
+    ...galeriPosts,
+    ...latestPosts,
+    ...prestasiPosts,
+  ]);
+
   return (
     <div>
       <PageHeader
@@ -27,7 +96,7 @@ export default function GaleriHubPage() {
         badgeLabel="Dokumentasi Visual"
         title="Galeri Kegiatan Sekolah"
         description={`Dokumentasi pembelajaran, pembiasaan positif, dan kegiatan resmi di lingkungan ${SCHOOL_PROFILE.name}.`}
-        isMockFixture
+        isMockFixture={livePhotoItems.length === 0 && !isStrictProd}
       />
 
       <Container className="py-10 sm:py-14">
@@ -90,14 +159,21 @@ export default function GaleriHubPage() {
           </Card>
         </div>
 
-        <section aria-labelledby="recent-photos-heading" className="mt-12">
-          <div className="mb-6 flex items-center justify-between gap-4">
-            <h2
-              id="recent-photos-heading"
-              className="text-2xl font-bold text-foreground"
-            >
-              Sorotan Foto Kegiatan
-            </h2>
+        {/* Album Bento Kegiatan */}
+        <section aria-labelledby="bento-albums-heading" className="mt-12">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2
+                id="bento-albums-heading"
+                className="text-2xl font-bold text-foreground"
+              >
+                Potret Kegiatan Sekolah
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Setiap momen, sebuah cerita — klik kartu untuk pratinjau penuh
+                atau buka halaman album terkait.
+              </p>
+            </div>
             <Link
               href="/galeri/foto"
               className="text-sm font-semibold text-primary hover:underline"
@@ -106,7 +182,42 @@ export default function GaleriHubPage() {
             </Link>
           </div>
 
-          <GalleryLightbox items={MOCK_GALLERY_PHOTOS.slice(0, 3)} />
+          <BentoPhotoGallery albums={bentoAlbums} />
+        </section>
+
+        {/* Sorotan Foto Kegiatan Terhubung ke Blogger */}
+        <section aria-labelledby="recent-photos-heading" className="mt-14">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2
+                id="recent-photos-heading"
+                className="text-2xl font-bold text-foreground"
+              >
+                Sorotan Foto Kegiatan
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Dokumentasi terbaru yang terhubung langsung dengan artikel
+                kegiatan SD Negeri 2 Palapi.
+              </p>
+            </div>
+            <Link
+              href="/galeri/foto"
+              className="text-sm font-semibold text-primary hover:underline"
+            >
+              Lihat Semua Foto →
+            </Link>
+          </div>
+
+          {photosToDisplay.length === 0 ? (
+            <EmptyState
+              title="Belum ada sorotan foto yang dipublikasikan."
+              description="Dokumentasi foto kegiatan sekolah akan tampil secara otomatis setelah diterbitkan di Blogger menggunakan label Galeri atau Foto."
+              actionLabel="Lihat Berita Kegiatan"
+              actionHref="/berita"
+            />
+          ) : (
+            <GalleryLightbox items={photosToDisplay} />
+          )}
         </section>
       </Container>
     </div>

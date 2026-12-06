@@ -12,7 +12,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "node --conditions=react-server --test tests/unit/security-and-env.test.ts tests/unit/design-tokens-and-navigation.test.ts tests/unit/routes-labels-and-search.test.ts tests/unit/motion-contracts.test.ts tests/unit/security-seo-and-protection.test.ts tests/unit/landing-enhancements.test.ts tests/integration/blogger-api.test.ts",
+    "test": "node --conditions=react-server --test tests/unit/security-and-env.test.ts tests/unit/design-tokens-and-navigation.test.ts tests/unit/routes-labels-and-search.test.ts tests/unit/motion-contracts.test.ts tests/unit/security-seo-and-protection.test.ts tests/unit/landing-enhancements.test.ts tests/unit/public-service.test.ts tests/integration/blogger-api.test.ts",
     "test:e2e": "node --env-file=.env.local --conditions=react-server --test tests/e2e/production-server.e2e.test.ts"
   },
   "dependencies": {

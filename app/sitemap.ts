@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getActiveNavigation } from "@/data/navigation.ts";
+import { getAllPublicServices } from "@/lib/public-service/catalog.ts";
 import { queryAllPostsForSitemap } from "@/lib/blogger/queries.ts";
 import { parsePublicEnv } from "@/lib/env.ts";
 
@@ -9,7 +10,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { NEXT_PUBLIC_SITE_URL } = parsePublicEnv();
   const baseUrl = NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
 
-  const staticPaths = new Set<string>(["/", "/kebijakan-privasi", "/sitemap"]);
+  const staticPaths = new Set<string>([
+    "/",
+    "/kebijakan-privasi",
+    "/sitemap",
+    "/pelayanan-publik/hak-kewajiban",
+    "/pelayanan-publik/bantuan-akses",
+    "/pelayanan-publik/pengaduan/panduan",
+    "/pelayanan-publik/indeks-kepuasan",
+  ]);
   for (const item of getActiveNavigation()) {
     staticPaths.add(item.href);
     for (const child of item.children ?? []) {
@@ -17,6 +26,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         staticPaths.add(child.href);
       }
     }
+  }
+  for (const service of getAllPublicServices()) {
+    staticPaths.add(
+      `/pelayanan-publik/standar-pelayanan/${service.id.toLowerCase()}`,
+    );
   }
 
   const routeEntries: MetadataRoute.Sitemap = Array.from(staticPaths).map(

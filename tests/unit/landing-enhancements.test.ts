@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import {
+  buildBentoGalleryAlbums,
+  GALLERY_ALBUM_CONFIGS,
+} from "../../data/gallery-albums.ts";
 import { resolveLabelHref } from "../../data/labels.ts";
 import { MOCK_POSTS } from "../../data/mock-posts.ts";
 import { getActiveSocialLinks, SOCIAL_LINKS } from "../../data/social.ts";
@@ -157,5 +161,56 @@ describe("Landing Page UI/UX Enhancements — Pure Logic Contracts", () => {
       "dQw4w9WgXcQ",
     );
     assert.equal(extractYouTubeVideoId("https://example.com/video.mp4"), null);
+  });
+
+  it("menyusun 6 album Bento Gallery dari artikel Blogger berfoto dan mendukung konfigurasi sampul manual", () => {
+    const samplePost = MOCK_POSTS[0];
+    assert.ok(samplePost);
+    const postsWithPhotos = [
+      {
+        ...samplePost,
+        id: "photo-upacara-1",
+        title: "Kegiatan Upacara Bendera Senin Pagi",
+        labels: ["Galeri", "Berita"],
+        thumbnailUrl: "https://blogger.googleusercontent.com/img/a/upacara.jpg",
+      },
+      {
+        ...samplePost,
+        id: "photo-prestasi-1",
+        title: "Juara Lomba OSN Kabupaten Tabalong",
+        labels: ["Prestasi"],
+        thumbnailUrl: "https://blogger.googleusercontent.com/img/a/prestasi.jpg",
+      },
+    ];
+
+    const albums = buildBentoGalleryAlbums(postsWithPhotos);
+    assert.equal(albums.length, 6);
+    assert.equal(albums[0]?.title, "Upacara dan Pembiasaan Pagi");
+    assert.equal(
+      albums[0]?.coverUrl,
+      "https://blogger.googleusercontent.com/img/a/upacara.jpg",
+    );
+    assert.equal(albums[0]?.photoCount, 1);
+
+    const prestasiAlbum = albums.find((a) => a.id === "prestasi-sekolah");
+    assert.ok(prestasiAlbum);
+    assert.equal(
+      prestasiAlbum.coverUrl,
+      "https://blogger.googleusercontent.com/img/a/prestasi.jpg",
+    );
+
+    // Override manual selalu menang atas hasil pencocokan otomatis
+    const manualConfigs = GALLERY_ALBUM_CONFIGS.map((cfg, idx) =>
+      idx === 0
+        ? {
+            ...cfg,
+            manualCoverUrl: "/images/custom-cover.webp",
+            manualPhotoCount: 14,
+          }
+        : cfg,
+    );
+    const manualAlbums = buildBentoGalleryAlbums(postsWithPhotos, manualConfigs);
+    assert.equal(manualAlbums[0]?.coverUrl, "/images/custom-cover.webp");
+    assert.equal(manualAlbums[0]?.photoCount, 14);
   });
 });

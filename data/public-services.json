@@ -1,0 +1,801 @@
+[
+  {
+    "id": "SP-01",
+    "name": "Penerimaan Murid Baru (SPMB)",
+    "category": "Penerimaan & Mutasi",
+    "status": "draft",
+    "summary": "Informasi jadwal, persyaratan, jalur pendaftaran, seleksi, dan pengumuman penerimaan murid baru SD Negeri 2 Palapi sesuai juknis periode berjalan.",
+    "requirements": [
+      "Dokumen pendaftaran sesuai juknis penerimaan murid baru periode berjalan",
+      "Identitas calon murid dan orang tua/wali yang dipersyaratkan",
+      "Pilihan jalur penerimaan apabila berlaku"
+    ],
+    "procedure": [
+      "Publikasi juknis, jadwal, daya tampung, dan kanal resmi yang telah disahkan",
+      "Pendaftaran melalui kanal yang ditetapkan (luring/daring sesuai juknis)",
+      "Pemeriksaan kelengkapan berkas dengan kesempatan perbaikan sesuai juknis",
+      "Seleksi sesuai ketentuan dan penetapan hasil oleh pejabat berwenang",
+      "Pengumuman hasil dengan prinsip data minimum dan informasi daftar ulang"
+    ],
+    "completionTime": null,
+    "fee": null,
+    "product": "Informasi hasil penerimaan murid baru",
+    "complaintChannel": null,
+    "legalBasis": [
+      "UU Nomor 25 Tahun 2009 tentang Pelayanan Publik",
+      "Juknis Penerimaan Murid Baru (SPMB) periode berjalan (menunggu penetapan)"
+    ],
+    "facilities": [
+      "Kantor sekolah dan kanal informasi SPMB yang ditetapkan (verifikasi kesiapan aktual)"
+    ],
+    "staffCompetency": [
+      "Pemahaman juknis SPMB, verifikasi berkas, komunikasi ramah, dan kerahasiaan data"
+    ],
+    "internalSupervision": null,
+    "staffCount": null,
+    "serviceGuarantee": null,
+    "safetyGuarantee": null,
+    "evaluation": null,
+    "serviceUrl": "/pengumuman",
+    "digitalServiceName": "Informasi Pengumuman Sekolah",
+    "approvedDocumentUrl": null,
+    "decreeNumber": null,
+    "approvedAt": null,
+    "effectiveAt": null,
+    "version": "1.0",
+    "offlineAlternative": "Pendampingan pendaftaran tatap muka di kantor SD Negeri 2 Palapi pada jam operasional.",
+    "vulnerableAccessNote": "Tersedia bantuan pengisian formulir dan penjelasan lisan bagi orang tua/wali dengan hambatan akses digital."
+  },
+  {
+    "id": "SP-02",
+    "name": "Surat Keterangan Aktif Sekolah",
+    "category": "Surat & Dokumen",
+    "status": "draft",
+    "summary": "Penerbitan surat keterangan resmi yang menyatakan status keaktifan murid terdaftar di SD Negeri 2 Palapi.",
+    "requirements": [
+      "Nama lengkap murid dan kelas saat ini",
+      "Keperluan/tujuan pembuatan surat keterangan",
+      "Verifikasi identitas dan hak pemohon (orang tua/wali) bila diperlukan"
+    ],
+    "procedure": [
+      "Penyampaian permohonan dan tujuan surat kepada petugas administrasi",
+      "Pencatatan dan pencocokan status murid aktif pada sumber data sah sekolah",
+      "Penyusunan draf surat sesuai format tata naskah resmi",
+      "Pemeriksaan isi serta pengesahan oleh pejabat berwenang",
+      "Penyerahan surat secara aman kepada pemohon yang berhak"
+    ],
+    "completionTime": null,
+    "fee": null,
+    "product": "Surat Keterangan Aktif Sekolah",
+    "complaintChannel": null,
+    "legalBasis": [
+      "UU Nomor 25 Tahun 2009 tentang Pelayanan Publik",
+      "Ketentuan tata naskah administrasi sekolah (menunggu penetapan SK)"
+    ],
+    "facilities": [
+      "Ruang kantor, perangkat administrasi, dan arsip sekolah (verifikasi kesiapan aktual)"
+    ],
+    "staffCompetency": [
+      "Pengolahan data murid, tata naskah dinas, kerahasiaan data, dan komunikasi"
+    ],
+    "internalSupervision": null,
+    "staffCount": null,
+    "serviceGuarantee": null,
+    "safetyGuarantee": null,
+    "evaluation": null,
+    "serviceUrl": null,
+    "digitalServiceName": null,
+    "approvedDocumentUrl": null,
+    "decreeNumber": null,
+    "approvedAt": null,
+    "effectiveAt": null,
+    "version": "1.0",
+    "offlineAlternative": "Pengajuan dan pengambilan langsung di ruang kantor sekolah.",
+    "vulnerableAccessNote": "Petugas membantu pencatatan permohonan secara lisan apabila pemohon mengalami kesulitan menulis formulir."
+  },
+  {
+    "id": "SP-03",
+    "name": "Mutasi Murid Masuk",
+    "category": "Penerimaan & Mutasi",
+    "status": "draft",
+    "summary": "Layanan pemrosesan permohonan perpindahan murid dari sekolah asal ke SD Negeri 2 Palapi sesuai daya tampung dan ketentuan.",
+    "requirements": [
+      "Permohonan resmi orang tua/wali murid",
+      "Dokumen mutasi dari sekolah asal dan identitas murid sesuai aturan pendidikan"
+    ],
+    "procedure": [
+      "Pengajuan permohonan mutasi oleh orang tua/wali",
+      "Pemeriksaan kelengkapan dokumen dan status murid",
+      "Pemeriksaan daya tampung rombongan belajar dan ketentuan penerimaan",
+      "Keputusan permohonan oleh pejabat berwenang",
+      "Pembaruan data pokok pendidikan melalui mekanisme resmi dan penyampaian hasil"
+    ],
+    "completionTime": null,
+    "fee": null,
+    "product": "Hasil proses mutasi masuk dan penempatan kelas atau rujukan",
+    "complaintChannel": null,
+    "legalBasis": [
+      "UU Nomor 25 Tahun 2009 tentang Pelayanan Publik",
+      "Ketentuan mutasi peserta didik jenjang SD (menunggu penetapan)"
+    ],
+    "facilities": [
+      "Kantor sekolah dan akses sistem pendataan pendidikan berwenang"
+    ],
+    "staffCompetency": [
+      "Administrasi kesiswaan, verifikasi data Dapodik, dan komunikasi layanan"
+    ],
+    "internalSupervision": null,
+    "staffCount": null,
+    "serviceGuarantee": null,
+    "safetyGuarantee": null,
+    "evaluation": null,
+    "serviceUrl": null,
+    "digitalServiceName": null,
+    "approvedDocumentUrl": null,
+    "decreeNumber": null,
+    "approvedAt": null,
+    "effectiveAt": null,
+    "version": "1.0",
+    "offlineAlternative": "Konsultasi dan penyerahan berkas mutasi secara langsung di kantor sekolah.",
+    "vulnerableAccessNote": "Informasi kekurangan berkas atau daya tampung dijelaskan secara lugas beserta opsi rujukan."
+  },
+  {
+    "id": "SP-04",
+    "name": "Mutasi Murid Keluar",
+    "category": "Penerimaan & Mutasi",
+    "status": "draft",
+    "summary": "Layanan penerbitan dokumen perpindahan murid dari SD Negeri 2 Palapi ke satuan pendidikan tujuan.",
+    "requirements": [
+      "Permohonan resmi orang tua/wali yang sah",
+      "Identitas murid dan informasi sekolah tujuan sesuai ketentuan"
+    ],
+    "procedure": [
+      "Pengajuan permohonan dan tujuan mutasi oleh wali murid",
+      "Verifikasi identitas, hak wali, dan kelengkapan berkas",
+      "Penyusunan dokumen mutasi keluar",
+      "Pemeriksaan dan pengesahan oleh pejabat berwenang",
+      "Pembaruan data pada sistem resmi dan penyerahan dokumen secara aman"
+    ],
+    "completionTime": null,
+    "fee": null,
+    "product": "Dokumen mutasi murid keluar",
+    "complaintChannel": null,
+    "legalBasis": [
+      "UU Nomor 25 Tahun 2009 tentang Pelayanan Publik",
+      "Ketentuan mutasi peserta didik jenjang SD (menunggu penetapan)"
+    ],
+    "facilities": [
+      "Kantor sekolah dan sistem pendataan pendidikan berwenang"
+    ],
+    "staffCompetency": [
+      "Administrasi kesiswaan, tata naskah mutasi, dan pelindungan data anak"
+    ],
+    "internalSupervision": null,
+    "staffCount": null,
+    "serviceGuarantee": null,
+    "safetyGuarantee": null,
+    "evaluation": null,
+    "serviceUrl": null,
+    "digitalServiceName": null,
+    "approvedDocumentUrl": null,
+    "decreeNumber": null,
+    "approvedAt": null,
+    "effectiveAt": null,
+    "version": "1.0",
+    "offlineAlternative": "Pengajuan langsung di kantor sekolah tanpa kewajiban unggah daring.",
+    "vulnerableAccessNote": "Petugas mendampingi wali murid dalam memastikan kelengkapan surat keterangan pindah."
+  },
+  {
+    "id": "SP-05",
+    "name": "Legalisasi Ijazah",
+    "category": "Surat & Dokumen",
+    "status": "draft",
+    "summary": "Layanan pengesahan fotokopi ijazah/dokumen kelulusan sesuai kewenangan satuan pendidikan dan ketentuan yang berlaku.",
+    "requirements": [
+      "Ijazah asli atau sumber verifikasi sah beserta salinan/fotokopi sesuai ketentuan",
+      "Identitas pemohon atau surat kuasa bila diwakilkan"
+    ],
+    "procedure": [
+      "Pengajuan permohonan legalisasi beserta dokumen asli dan salinan",
+      "Pemeriksaan keaslian dokumen dan kewenangan pengesahan sekolah",
+      "Pengesahan oleh pejabat berwenang apabila memenuhi ketentuan",
+      "Penyerahan salinan terlegalisasi atau penjelasan rujukan bila di luar kewenangan"
+    ],
+    "completionTime": null,
+    "fee": null,
+    "product": "Salinan ijazah dilegalisasi atau informasi rujukan kewenangan",
+    "complaintChannel": null,
+    "legalBasis": [
+      "UU Nomor 25 Tahun 2009 tentang Pelayanan Publik",
+      "Ketentuan peraturan perundang-undangan tentang legalisasi ijazah (perlu verifikasi kewenangan)"
+    ],
+    "facilities": [
+      "Kantor sekolah dan arsip kelulusan"
+    ],
+    "staffCompetency": [
+      "Verifikasi arsip kelulusan, tata naskah, dan kewenangan legalisasi"
+    ],
+    "internalSupervision": null,
+    "staffCount": null,
+    "serviceGuarantee": null,
+    "safetyGuarantee": null,
+    "evaluation": null,
+    "serviceUrl": null,
+    "digitalServiceName": null,
+    "approvedDocumentUrl": null,
+    "decreeNumber": null,
+    "approvedAt": null,
+    "effectiveAt": null,
+    "version": "1.0",
+    "offlineAlternative": "Layanan langsung di kantor sekolah dengan membawa dokumen asli untuk pencocokan.",
+    "vulnerableAccessNote": "Apabila sekolah tidak berwenang melegalisasi dokumen tertentu, petugas memberikan rujukan tertulis ke instansi berwenang."
+  },
+  {
+    "id": "SP-06",
+    "name": "Surat Keterangan Lulus",
+    "category": "Surat & Dokumen",
+    "status": "draft",
+    "summary": "Penerbitan surat keterangan lulus sementara atau dokumen keterangan kelulusan resmi sesuai penetapan kelulusan sekolah.",
+    "requirements": [
+      "Data identitas murid dan bukti status kelulusan yang sah pada tahun ajaran terkait"
+    ],
+    "procedure": [
+      "Verifikasi data dan hasil kelulusan murid pada arsip resmi",
+      "Penyusunan surat keterangan lulus sesuai format ketentuan",
+      "Pengesahan oleh pejabat berwenang",
+      "Penyerahan aman kepada murid atau orang tua/wali yang berhak"
+    ],
+    "completionTime": null,
+    "fee": null,
+    "product": "Surat Keterangan Lulus (SKL)",
+    "complaintChannel": null,
+    "legalBasis": [
+      "UU Nomor 25 Tahun 2009 tentang Pelayanan Publik",
+      "Ketentuan kelulusan satuan pendidikan dasar (menunggu penetapan)"
+    ],
+    "facilities": [
+      "Kantor sekolah, perangkat tata naskah, dan arsip nilai kelulusan"
+    ],
+    "staffCompetency": [
+      "Verifikasi data kelulusan, akurasi penulisan identitas, dan tata naskah"
+    ],
+    "internalSupervision": null,
+    "staffCount": null,
+    "serviceGuarantee": null,
+    "safetyGuarantee": null,
+    "evaluation": null,
+    "serviceUrl": null,
+    "digitalServiceName": null,
+    "approvedDocumentUrl": null,
+    "decreeNumber": null,
+    "approvedAt": null,
+    "effectiveAt": null,
+    "version": "1.0",
+    "offlineAlternative": "Pengambilan langsung di kantor sekolah sesuai jadwal yang diumumkan.",
+    "vulnerableAccessNote": "Penyerahan dapat difasilitasi di meja layanan lantai dasar apabila dibutuhkan."
+  },
+  {
+    "id": "SP-07",
+    "name": "Surat Keterangan Pengganti Ijazah",
+    "category": "Surat & Dokumen",
+    "status": "draft",
+    "summary": "Layanan pemeriksaan arsip dan penerbitan atau rujukan surat keterangan pengganti ijazah yang hilang/rusak sesuai peraturan berlaku.",
+    "requirements": [
+      "Dokumen pendukung sesuai peraturan (seperti surat keterangan kehilangan dari kepolisian bila dipersyaratkan aturan)"
+    ],
+    "procedure": [
+      "Penerimaan permohonan dan pemeriksaan kelengkapan dokumen pendukung",
+      "Penelusuran arsip kelulusan sekolah dan verifikasi kewenangan penerbitan",
+      "Penerbitan surat keterangan pengganti atau pemberian rujukan resmi ke Dinas Pendidikan bila diperlukan"
+    ],
+    "completionTime": null,
+    "fee": null,
+    "product": "Surat keterangan pengganti ijazah atau informasi rujukan kewenangan",
+    "complaintChannel": null,
+    "legalBasis": [
+      "UU Nomor 25 Tahun 2009 tentang Pelayanan Publik",
+      "Peraturan tentang penerbitan surat keterangan pengganti ijazah (perlu verifikasi kewenangan)"
+    ],
+    "facilities": [
+      "Kantor sekolah dan ruang penyimpanan arsip buku induk/kelulusan"
+    ],
+    "staffCompetency": [
+      "Penelusuran arsip, verifikasi identitas alumni, dan pengetahuan aturan kewenangan"
+    ],
+    "internalSupervision": null,
+    "staffCount": null,
+    "serviceGuarantee": null,
+    "safetyGuarantee": null,
+    "evaluation": null,
+    "serviceUrl": null,
+    "digitalServiceName": null,
+    "approvedDocumentUrl": null,
+    "decreeNumber": null,
+    "approvedAt": null,
+    "effectiveAt": null,
+    "version": "1.0",
+    "offlineAlternative": "Pengajuan langsung di kantor sekolah dengan pendampingan petugas arsip.",
+    "vulnerableAccessNote": "Alumni atau wali dibantu dalam memahami daftar dokumen pendukung sebelum pengajuan."
+  },
+  {
+    "id": "SP-08",
+    "name": "Permohonan Informasi Sekolah",
+    "category": "Informasi & Konsultasi",
+    "status": "draft",
+    "summary": "Layanan permintaan informasi publik seputar kegiatan, profil, program, dan tata kelola sekolah sesuai prinsip keterbukaan informasi.",
+    "requirements": [
+      "Rincian informasi yang dimohonkan dan tujuan penggunaan informasi",
+      "Kontak pemohon bila diperlukan untuk penyampaian jawaban"
+    ],
+    "procedure": [
+      "Penerimaan dan pencatatan permohonan informasi",
+      "Pemeriksaan klasifikasi akses informasi (terbuka atau dikecualikan untuk data pribadi/anak)",
+      "Penyampaian jawaban atau rujukan sesuai mekanisme PPID/instansi berwenang"
+    ],
+    "completionTime": null,
+    "fee": null,
+    "product": "Informasi atau jawaban resmi atas permohonan informasi",
+    "complaintChannel": null,
+    "legalBasis": [
+      "UU Nomor 25 Tahun 2009 tentang Pelayanan Publik",
+      "Prinsip keterbukaan informasi publik dan pelindungan data pribadi"
+    ],
+    "facilities": [
+      "Website resmi sekolah, papan pengumuman, dan kantor sekolah"
+    ],
+    "staffCompetency": [
+      "Pengelolaan informasi publik, komunikasi lugas, dan penyaringan data sensitif"
+    ],
+    "internalSupervision": null,
+    "staffCount": null,
+    "serviceGuarantee": null,
+    "safetyGuarantee": null,
+    "evaluation": null,
+    "serviceUrl": "/informasi",
+    "digitalServiceName": "Pusat Informasi Sekolah",
+    "approvedDocumentUrl": null,
+    "decreeNumber": null,
+    "approvedAt": null,
+    "effectiveAt": null,
+    "version": "1.0",
+    "offlineAlternative": "Permohonan langsung di kantor sekolah atau melalui email resmi sdnduapalapi@gmail.com.",
+    "vulnerableAccessNote": "Penjelasan informasi dapat diberikan secara lisan atau ringkasan mudah baca."
+  },
+  {
+    "id": "SP-09",
+    "name": "Konsultasi Orang Tua",
+    "category": "Informasi & Konsultasi",
+    "status": "draft",
+    "summary": "Fasilitasi komunikasi privat antara orang tua/wali murid dengan guru wali kelas atau pihak sekolah terkait perkembangan belajar dan kebutuhan murid.",
+    "requirements": [
+      "Identitas orang tua/wali dan murid terkait",
+      "Topik atau kebutuhan konsultasi"
+    ],
+    "procedure": [
+      "Penyampaian permintaan konsultasi melalui petugas atau guru terkait",
+      "Penjadwalan waktu konsultasi yang disepakati bersama",
+      "Pelaksanaan konsultasi secara privat dengan menjaga kerahasiaan murid",
+      "Pencatatan tindak lanjut yang disepakati"
+    ],
+    "completionTime": null,
+    "fee": null,
+    "product": "Sesi konsultasi dan rencana tindak lanjut pendampingan murid",
+    "complaintChannel": null,
+    "legalBasis": [
+      "UU Nomor 25 Tahun 2009 tentang Pelayanan Publik",
+      "Prinsip pelindungan anak dan kerahasiaan data peserta didik"
+    ],
+    "facilities": [
+      "Ruang konsultasi/kantor sekolah yang menjaga privasi percakapan"
+    ],
+    "staffCompetency": [
+      "Komunikasi empatik, pemahaman pedagogik, dan kerahasiaan informasi murid"
+    ],
+    "internalSupervision": null,
+    "staffCount": null,
+    "serviceGuarantee": null,
+    "safetyGuarantee": null,
+    "evaluation": null,
+    "serviceUrl": "/kontak",
+    "digitalServiceName": "Informasi Kontak & Penjadwalan",
+    "approvedDocumentUrl": null,
+    "decreeNumber": null,
+    "approvedAt": null,
+    "effectiveAt": null,
+    "version": "1.0",
+    "offlineAlternative": "Penjadwalan langsung melalui kantor sekolah atau wali kelas.",
+    "vulnerableAccessNote": "Tersedia ruang privat yang tenang bagi orang tua/wali yang memerlukan pendampingan khusus."
+  },
+  {
+    "id": "SP-10",
+    "name": "Pengaduan Masyarakat",
+    "category": "Pengaduan & Kunjungan",
+    "status": "draft",
+    "summary": "Mekanisme penyampaian keluhan, laporan ketidaksesuaian pelayanan, saran, dan masukan masyarakat dengan jaminan pelindungan pelapor.",
+    "requirements": [
+      "Uraian kejadian atau permasalahan pelayanan yang dialami",
+      "Perkiraan waktu/lokasi dan layanan terkait bila diketahui",
+      "Bukti pendukung jika ada dan kontak aman opsional sesuai kanal"
+    ],
+    "procedure": [
+      "Penerimaan laporan melalui kanal resmi tanpa memaksa syarat NIK/NISN",
+      "Pencatatan dan triase prioritas (P0 darurat hingga P3 masukan)",
+      "Verifikasi fakta dan penanganan konflik kepentingan",
+      "Tindak lanjut koreksi sesuai kewenangan atau rujukan ke pihak berwenang",
+      "Pemberitahuan hasil sesuai hak akses pelapor"
+    ],
+    "completionTime": null,
+    "fee": null,
+    "product": "Tanggapan resmi dan tindakan perbaikan/rujukan",
+    "complaintChannel": "Kantor sekolah, SP4N-LAPOR!, Ombudsman RI (SAPAPA masih Dalam Persiapan)",
+    "legalBasis": [
+      "UU Nomor 25 Tahun 2009 tentang Pelayanan Publik",
+      "Perpres 76/2013 & PermenPANRB 17/2026 (rujukan telaah penetapan)"
+    ],
+    "facilities": [
+      "Ruang penerimaan aduan privat di kantor sekolah (verifikasi kesiapan aktual)"
+    ],
+    "staffCompetency": [
+      "Triase pengaduan, penanganan darurat keselamatan anak, objektivitas, dan kerahasiaan"
+    ],
+    "internalSupervision": null,
+    "staffCount": null,
+    "serviceGuarantee": null,
+    "safetyGuarantee": null,
+    "evaluation": null,
+    "serviceUrl": "/pelayanan-publik/pengaduan",
+    "digitalServiceName": "Informasi Pengaduan & SAPAPA",
+    "approvedDocumentUrl": null,
+    "decreeNumber": null,
+    "approvedAt": null,
+    "effectiveAt": null,
+    "version": "1.0",
+    "offlineAlternative": "Penyampaian lisan atau tertulis langsung di kantor SD Negeri 2 Palapi dengan bantuan pencatatan petugas.",
+    "vulnerableAccessNote": "Pelapor dengan hambatan literasi atau akses digital dapat menyampaikan laporan secara lisan dan meminta konfirmasi catatan."
+  },
+  {
+    "id": "SP-11",
+    "name": "Kunjungan Tamu",
+    "category": "Pengaduan & Kunjungan",
+    "status": "draft",
+    "summary": "Pencatatan identitas tamu dan fasilitasi keperluan kunjungan di lingkungan SD Negeri 2 Palapi melalui buku tamu digital BATAMU maupun buku tamu luring.",
+    "requirements": [
+      "Identitas minimum tamu (nama/asal instansi) dan tujuan kunjungan"
+    ],
+    "procedure": [
+      "Pencatatan kunjungan melalui BATAMU atau buku tamu fisik di kantor sekolah",
+      "Konfirmasi tujuan kunjungan oleh petugas penerima tamu",
+      "Pemberian arahan atau pendampingan menuju pejabat/guru yang dituju"
+    ],
+    "completionTime": null,
+    "fee": null,
+    "product": "Fasilitasi dan pencatatan kunjungan tamu",
+    "complaintChannel": null,
+    "legalBasis": [
+      "UU Nomor 25 Tahun 2009 tentang Pelayanan Publik",
+      "Tata tertib keamanan dan penerimaan tamu satuan pendidikan"
+    ],
+    "facilities": [
+      "Kantor sekolah dan layanan digital BATAMU"
+    ],
+    "staffCompetency": [
+      "Etika penerimaan tamu, komunikasi ramah, dan pengamanan lingkungan sekolah"
+    ],
+    "internalSupervision": null,
+    "staffCount": null,
+    "serviceGuarantee": null,
+    "safetyGuarantee": null,
+    "evaluation": null,
+    "serviceUrl": "https://batamu.sdn2palapi.sch.id/",
+    "digitalServiceName": "BATAMU — Buku Tamu Digital",
+    "approvedDocumentUrl": null,
+    "decreeNumber": null,
+    "approvedAt": null,
+    "effectiveAt": null,
+    "version": "1.0",
+    "offlineAlternative": "Buku tamu fisik tersedia di kantor sekolah bagi tamu tanpa gawai.",
+    "vulnerableAccessNote": "Petugas membantu mengisikan pencatatan tamu bagi pengunjung lansia atau penyandang disabilitas."
+  },
+  {
+    "id": "SP-12",
+    "name": "Verifikasi Keaslian Surat",
+    "category": "Surat & Dokumen",
+    "status": "draft",
+    "summary": "Pengecekan keabsahan dan jejak penomoran surat resmi yang diterbitkan oleh SD Negeri 2 Palapi melalui sistem SIBUJUR atau konfirmasi manual.",
+    "requirements": [
+      "Kode verifikasi, nomor surat, atau informasi surat sesuai antarmuka sistem"
+    ],
+    "procedure": [
+      "Akses portal SIBUJUR atau ajukan permohonan verifikasi ke kantor sekolah",
+      "Masukkan kode/informasi surat sesuai petunjuk antarmuka",
+      "Terima informasi hasil verifikasi atau bantuan pemeriksaan arsip manual bila diperlukan"
+    ],
+    "completionTime": null,
+    "fee": null,
+    "product": "Informasi hasil verifikasi keaslian surat",
+    "complaintChannel": null,
+    "legalBasis": [
+      "UU Nomor 25 Tahun 2009 tentang Pelayanan Publik",
+      "Ketentuan tata naskah dan pengamanan dokumen sekolah"
+    ],
+    "facilities": [
+      "Layanan digital SIBUJUR dan arsip persuratan kantor sekolah"
+    ],
+    "staffCompetency": [
+      "Pengelolaan arsip persuratan, verifikasi nomor surat, dan kerahasiaan dokumen"
+    ],
+    "internalSupervision": null,
+    "staffCount": null,
+    "serviceGuarantee": null,
+    "safetyGuarantee": null,
+    "evaluation": null,
+    "serviceUrl": "https://sibujur.sdn2palapi.sch.id/",
+    "digitalServiceName": "SIBUJUR — Sistem Bukti & Jejak Surat",
+    "approvedDocumentUrl": null,
+    "decreeNumber": null,
+    "approvedAt": null,
+    "effectiveAt": null,
+    "version": "1.0",
+    "offlineAlternative": "Konfirmasi keaslian surat secara langsung di kantor SD Negeri 2 Palapi.",
+    "vulnerableAccessNote": "Hasil verifikasi tidak membuka isi dokumen personal kepada pihak yang tidak berhak."
+  },
+  {
+    "id": "SP-13",
+    "name": "Informasi Program Indonesia Pintar (PIP)",
+    "category": "Informasi & Konsultasi",
+    "status": "draft",
+    "summary": "Layanan pemberian informasi status usulan, pencairan, maupun mekanisme rujukan Program Indonesia Pintar (PIP) tanpa pungutan.",
+    "requirements": [
+      "Identitas murid/orang tua sesuai kebutuhan verifikasi data yang sah"
+    ],
+    "procedure": [
+      "Penyampaian permintaan informasi PIP oleh orang tua/wali",
+      "Verifikasi hak akses serta pengecekan data yang tersedia di sekolah",
+      "Penyampaian informasi status atau rujukan tindak lanjut sesuai ketentuan"
+    ],
+    "completionTime": null,
+    "fee": null,
+    "product": "Informasi status atau mekanisme PIP (bukan jaminan penetapan penerima)",
+    "complaintChannel": null,
+    "legalBasis": [
+      "UU Nomor 25 Tahun 2009 tentang Pelayanan Publik",
+      "Ketentuan Program Indonesia Pintar Kemendikdasmen"
+    ],
+    "facilities": [
+      "Kantor sekolah dan akses sistem pendataan pendidikan berwenang"
+    ],
+    "staffCompetency": [
+      "Administrasi program bantuan pendidikan, kejelasan komunikasi, dan anti-pungli"
+    ],
+    "internalSupervision": null,
+    "staffCount": null,
+    "serviceGuarantee": null,
+    "safetyGuarantee": null,
+    "evaluation": null,
+    "serviceUrl": null,
+    "digitalServiceName": null,
+    "approvedDocumentUrl": null,
+    "decreeNumber": null,
+    "approvedAt": null,
+    "effectiveAt": null,
+    "version": "1.0",
+    "offlineAlternative": "Penjelasan langsung di kantor sekolah oleh petugas pengelola PIP.",
+    "vulnerableAccessNote": "Pendampingan khusus bagi orang tua/wali yang kesulitan membaca dokumen atau memahami alur perbankan penyalur."
+  },
+  {
+    "id": "SP-14",
+    "name": "Pelayanan Perpustakaan",
+    "category": "Layanan Sekolah",
+    "status": "draft",
+    "summary": "Layanan akses ruang baca, peminjaman buku, dan kegiatan literasi bagi murid dan warga sekolah di Perpustakaan SD Negeri 2 Palapi.",
+    "requirements": [
+      "Identitas pengguna perpustakaan dan kepatuhan pada tata tertib peminjaman"
+    ],
+    "procedure": [
+      "Akses ruang baca perpustakaan pada jam layanan",
+      "Pencatatan peminjaman bahan bacaan bila dibawa pulang",
+      "Pengembalian buku dalam kondisi terjaga sesuai batas waktu peminjaman"
+    ],
+    "completionTime": null,
+    "fee": null,
+    "product": "Akses ruang baca dan peminjaman bahan bacaan",
+    "complaintChannel": null,
+    "legalBasis": [
+      "UU Nomor 25 Tahun 2009 tentang Pelayanan Publik",
+      "Tata tertib pengelolaan perpustakaan sekolah"
+    ],
+    "facilities": [
+      "1 ruang perpustakaan sekolah dan koleksi bahan bacaan"
+    ],
+    "staffCompetency": [
+      "Pengelolaan koleksi bacaan, layanan literasi anak, dan pencatatan peminjaman"
+    ],
+    "internalSupervision": null,
+    "staffCount": null,
+    "serviceGuarantee": null,
+    "safetyGuarantee": null,
+    "evaluation": null,
+    "serviceUrl": "https://buku.kemendikdasmen.go.id/",
+    "digitalServiceName": "SIBI — Perbukuan Kemendikdasmen",
+    "approvedDocumentUrl": null,
+    "decreeNumber": null,
+    "approvedAt": null,
+    "effectiveAt": null,
+    "version": "1.0",
+    "offlineAlternative": "Akses langsung koleksi cetak di ruang perpustakaan sekolah.",
+    "vulnerableAccessNote": "Penataan buku ramah anak untuk memudahkan jangkauan seluruh jenjang kelas."
+  },
+  {
+    "id": "SP-15",
+    "name": "Pelayanan Usaha Kesehatan Sekolah (UKS)",
+    "category": "Layanan Sekolah",
+    "status": "draft",
+    "summary": "Pertolongan pertama ringan, pemantauan kondisi awal, dan rujukan darurat kesehatan murid selama berada di lingkungan sekolah.",
+    "requirements": [
+      "Kebutuhan kesehatan murid (kondisi darurat ditangani segera tanpa menunggu prosedur administrasi)"
+    ],
+    "procedure": [
+      "Penilaian kondisi awal murid oleh petugas UKS/guru piket",
+      "Pemberian pertolongan pertama sesuai batas kompetensi non-medis sekolah",
+      "Pemberitahuan orang tua/wali dan rujukan ke fasilitas kesehatan bila diperlukan"
+    ],
+    "completionTime": null,
+    "fee": null,
+    "product": "Pertolongan pertama UKS dan/atau rujukan kesehatan",
+    "complaintChannel": null,
+    "legalBasis": [
+      "UU Nomor 25 Tahun 2009 tentang Pelayanan Publik",
+      "Ketentuan pembinaan dan pengembangan UKS satuan pendidikan"
+    ],
+    "facilities": [
+      "1 ruang UKS beserta perlengkapan P3K dasar (verifikasi kelengkapan berkala)"
+    ],
+    "staffCompetency": [
+      "Pertolongan pertama dasar, identifikasi kegawatdaruratan, dan komunikasi wali murid"
+    ],
+    "internalSupervision": null,
+    "staffCount": null,
+    "serviceGuarantee": null,
+    "safetyGuarantee": null,
+    "evaluation": null,
+    "serviceUrl": null,
+    "digitalServiceName": null,
+    "approvedDocumentUrl": null,
+    "decreeNumber": null,
+    "approvedAt": null,
+    "effectiveAt": null,
+    "version": "1.0",
+    "offlineAlternative": "Penanganan langsung di ruang UKS atau ruang aman terdekat saat kondisi darurat.",
+    "vulnerableAccessNote": "UKS tidak menggantikan pelayanan medis profesional; kondisi darurat segera dirujuk ke Puskesmas/fasilitas kesehatan."
+  },
+  {
+    "id": "SP-16",
+    "name": "Pelayanan Pembelajaran",
+    "category": "Layanan Sekolah",
+    "status": "draft",
+    "summary": "Penyelenggaraan kegiatan belajar mengajar intrakurikuler, asesmen formatif/sumatif, serta umpan balik pendidikan bagi peserta didik.",
+    "requirements": [
+      "Status murid terdaftar aktif sesuai ketentuan akademik sekolah"
+    ],
+    "procedure": [
+      "Pelaksanaan pembelajaran di kelas dan lingkungan sekolah sesuai jadwal",
+      "Pelaksanaan asesmen perkembangan belajar secara objektif",
+      "Pemberian umpan balik pembelajaran kepada murid"
+    ],
+    "completionTime": null,
+    "fee": null,
+    "product": "Layanan pembelajaran dan pendampingan akademik",
+    "complaintChannel": null,
+    "legalBasis": [
+      "UU Nomor 25 Tahun 2009 tentang Pelayanan Publik",
+      "Kurikulum dan kalender akademik satuan pendidikan"
+    ],
+    "facilities": [
+      "6 ruang kelas, lapangan sekolah, serta portal pendukung PID & Rumah Pendidikan"
+    ],
+    "staffCompetency": [
+      "Kompetensi pedagogik, profesional, sosial, dan kepribadian guru kelas/mapel"
+    ],
+    "internalSupervision": null,
+    "staffCount": null,
+    "serviceGuarantee": null,
+    "safetyGuarantee": null,
+    "evaluation": null,
+    "serviceUrl": "https://pid.sdn2palapi.sch.id/",
+    "digitalServiceName": "PID — Portal Inspirasi Digital",
+    "approvedDocumentUrl": null,
+    "decreeNumber": null,
+    "approvedAt": null,
+    "effectiveAt": null,
+    "version": "1.0",
+    "offlineAlternative": "Pembelajaran tatap muka reguler di ruang kelas SD Negeri 2 Palapi.",
+    "vulnerableAccessNote": "Pembelajaran berdiferensiasi dan pendampingan sesuai kebutuhan belajar murid."
+  },
+  {
+    "id": "SP-17",
+    "name": "Informasi Hasil Belajar",
+    "category": "Informasi & Konsultasi",
+    "status": "draft",
+    "summary": "Penyampaian rapor, catatan perkembangan akademik/karakter, dan konsultasi hasil belajar murid secara privat kepada orang tua/wali yang berhak.",
+    "requirements": [
+      "Identitas dan hak akses sah sebagai murid atau orang tua/wali"
+    ],
+    "procedure": [
+      "Verifikasi hak akses penerima laporan hasil belajar",
+      "Penyampaian dokumen atau informasi hasil belajar secara privat",
+      "Kesempatan konsultasi bersama guru wali kelas"
+    ],
+    "completionTime": null,
+    "fee": null,
+    "product": "Laporan hasil belajar dan catatan perkembangan murid",
+    "complaintChannel": null,
+    "legalBasis": [
+      "UU Nomor 25 Tahun 2009 tentang Pelayanan Publik",
+      "Ketentuan asesmen dan pelindungan data pribadi peserta didik"
+    ],
+    "facilities": [
+      "Ruang kelas/kantor sekolah untuk penyerahan rapor dan konsultasi privat"
+    ],
+    "staffCompetency": [
+      "Pengolahan nilai akademik, komunikasi konstruktif, dan kerahasiaan hasil belajar"
+    ],
+    "internalSupervision": null,
+    "staffCount": null,
+    "serviceGuarantee": null,
+    "safetyGuarantee": null,
+    "evaluation": null,
+    "serviceUrl": null,
+    "digitalServiceName": null,
+    "approvedDocumentUrl": null,
+    "decreeNumber": null,
+    "approvedAt": null,
+    "effectiveAt": null,
+    "version": "1.0",
+    "offlineAlternative": "Pengambilan dan konsultasi rapor tatap muka dengan guru wali kelas.",
+    "vulnerableAccessNote": "Nilai atau hasil belajar individual tidak pernah dipublikasikan di website terbuka."
+  },
+  {
+    "id": "SP-18",
+    "name": "Pelayanan Ekstrakurikuler",
+    "category": "Layanan Sekolah",
+    "status": "draft",
+    "summary": "Fasilitasi kegiatan pengembangan bakat, minat, karakter, dan kepramukaan di luar jam pembelajaran intrakurikuler.",
+    "requirements": [
+      "Minat murid dan persetujuan/ketentuan kegiatan ekstrakurikuler yang berlaku"
+    ],
+    "procedure": [
+      "Pendaftaran dan pendataan minat murid",
+      "Pengelompokan peserta sesuai jadwal pembinaan",
+      "Pelaksanaan kegiatan terstruktur di bawah pengawasan pembina",
+      "Evaluasi partisipasi dan perkembangan keterampilan murid"
+    ],
+    "completionTime": null,
+    "fee": null,
+    "product": "Layanan pembinaan kegiatan ekstrakurikuler",
+    "complaintChannel": null,
+    "legalBasis": [
+      "UU Nomor 25 Tahun 2009 tentang Pelayanan Publik",
+      "Program pengembangan diri dan ekstrakurikuler sekolah"
+    ],
+    "facilities": [
+      "Lapangan sekolah dan ruang kelas sesuai jenis kegiatan"
+    ],
+    "staffCompetency": [
+      "Pembinaan ekstrakurikuler, keselamatan aktivitas anak, dan evaluasi perkembangan"
+    ],
+    "internalSupervision": null,
+    "staffCount": null,
+    "serviceGuarantee": null,
+    "safetyGuarantee": null,
+    "evaluation": null,
+    "serviceUrl": null,
+    "digitalServiceName": null,
+    "approvedDocumentUrl": null,
+    "decreeNumber": null,
+    "approvedAt": null,
+    "effectiveAt": null,
+    "version": "1.0",
+    "offlineAlternative": "Pendaftaran melalui guru kelas atau pembina ekstrakurikuler di sekolah.",
+    "vulnerableAccessNote": "Penyesuaian aktivitas agar seluruh murid dapat berpartisipasi dengan aman."
+  }
+]

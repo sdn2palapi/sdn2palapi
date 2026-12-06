@@ -67,9 +67,9 @@ describe("WCAG 2.2 AA Contrast Verification (Tema Merah Hati & Kuning Telur)", (
 });
 
 describe("Navigation & WITA Timezone Formatting", () => {
-  it("memuat tepat enam menu utama sesuai SITEMAP.md", () => {
+  it("memuat tujuh menu utama termasuk Pelayanan Publik", () => {
     const nav = getActiveNavigation();
-    assert.equal(nav.length, 6);
+    assert.equal(nav.length, 7);
     assert.deepEqual(
       nav.map((item) => item.label),
       [
@@ -78,6 +78,7 @@ describe("Navigation & WITA Timezone Formatting", () => {
         "Informasi",
         "Galeri",
         "Layanan Digital",
+        "Pelayanan Publik",
         "Kontak",
       ],
     );

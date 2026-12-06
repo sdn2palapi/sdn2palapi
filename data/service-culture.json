@@ -1,0 +1,77 @@
+{
+  "id": "BP-01",
+  "status": "draft",
+  "version": "1.0",
+  "vision": "Mewujudkan pelayanan pendidikan dasar yang tertib, transparan, inklusif, berakar pada nilai luhur, dan siap menghadapi masa depan.",
+  "missions": [
+    {
+      "id": "M1",
+      "text": "Menyelenggarakan informasi dan administrasi pelayanan sekolah yang jelas, akurat, dan mudah diakses oleh murid, orang tua/wali, alumni, dan masyarakat."
+    },
+    {
+      "id": "M2",
+      "text": "Menjamin kesetaraan akses melalui penyediaan layanan luring yang ramah serta pemanfaatan layanan digital sekolah secara bertahap."
+    },
+    {
+      "id": "M3",
+      "text": "Memberikan pendampingan dan akomodasi yang layak bagi pengguna dengan kebutuhan khusus atau hambatan akses sesuai kemampuan sekolah."
+    },
+    {
+      "id": "M4",
+      "text": "Melindungi kerahasiaan data pribadi murid, orang tua/wali, serta pelapor pengaduan sesuai prinsip pelindungan data."
+    },
+    {
+      "id": "M5",
+      "text": "Membuka saluran pengaduan, saran, dan masukan yang aman serta menindaklanjuti setiap laporan secara objektif dan proporsional."
+    },
+    {
+      "id": "M6",
+      "text": "Melakukan evaluasi mutu pelayanan secara berkala untuk perbaikan berkelanjutan."
+    }
+  ],
+  "motto": "Melayani dengan Hati, Mengabdi dengan Integritas.",
+  "palapiValues": [
+    {
+      "id": "professional",
+      "letter": "P",
+      "title": "Profesional",
+      "description": "Pemeriksaan berkas, penyampaian informasi, dan penyelesaian layanan dijalankan sesuai prosedur, kompetensi, serta kewenangan sekolah.",
+      "operationalControl": "Petugas memeriksa kelengkapan berdasarkan standar dan merujuk ke instansi berwenang apabila di luar kewenangan sekolah."
+    },
+    {
+      "id": "accountable",
+      "letter": "A",
+      "title": "Akuntabel",
+      "description": "Setiap tahapan layanan dapat dipertanggungjawabkan secara administratif tanpa pungutan di luar ketentuan sah.",
+      "operationalControl": "Pencatatan permohonan, kejelasan dasar aturan, serta penelusuran tindak lanjut."
+    },
+    {
+      "id": "clear",
+      "letter": "L",
+      "title": "Lugas",
+      "description": "Persyaratan, alur, batas waktu, biaya, dan alasan keputusan disampaikan dengan bahasa yang sederhana dan mudah dipahami.",
+      "operationalControl": "Penggunaan panduan tertulis yang ringkas serta penjelasan langsung jika berkas perlu diperbaiki."
+    },
+    {
+      "id": "fair",
+      "letter": "A",
+      "title": "Adil",
+      "description": "Semua pengguna dilayani tanpa diskriminasi berdasarkan latar belakang sosial, ekonomi, maupun kondisi fisik.",
+      "operationalControl": "Penerapan antrean yang tertib dan penyediaan alternatif akses luring maupun bantuan pengisian."
+    },
+    {
+      "id": "caring",
+      "letter": "P",
+      "title": "Peduli",
+      "description": "Petugas mendengarkan kebutuhan pengguna dengan empati, mengutamakan keselamatan anak, dan menjaga privasi data.",
+      "operationalControl": "Prioritas penanganan darurat/keselamatan anak serta kerahasiaan data murid."
+    },
+    {
+      "id": "innovative",
+      "letter": "I",
+      "title": "Inovatif",
+      "description": "Mengembangkan dukungan digital seperti BATAMU, PID, dan SIBUJUR sembari tetap menjaga kemudahan akses tatap muka.",
+      "operationalControl": "Evaluasi berkala atas efektivitas kanal digital dan penyederhanaan alur layanan."
+    }
+  ]
+}
